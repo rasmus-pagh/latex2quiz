@@ -1,24 +1,79 @@
-# LaTeX to Canvas QTI and WISEflow JSON
+# latex2quiz: LaTeX exams to QTI 2.1 and Learnosity JSON
 
-`latex2quiz.py` converts the multiple-choice and written parts of the existing
-exam LaTeX format into a QTI 2.1 item-bank package for Canvas, or into
-WISEflow's native item format (Learnosity item JSON). It can also print a
-problem set as PDFs with one question per page, with and without answers.
-The source format
-in `ad-exams/danish/` and `dma-exams/danish/` works without a migration. Any
-external file referenced with commands such as `\includegraphics` must also be
-present.
+`latex2quiz` converts exam problems written in LaTeX, using a small set of
+exam macros (see [Authoring format](#authoring-format)), into the formats that
+online exam systems import:
 
-The exporter renders question text, answer options, and explanations with
-LaTeX and stores them as high-resolution PNG resources. This deliberately
-favours faithful, portable output over editable HTML: TikZ figures,
-`clrscode3e` pseudo-code, tables, and mathematics look the same as in the
-printed exam. The multiple-choice selection instruction is included in the
-stem image as well, so it uses the same LaTeX font. Every image also has a
-Unicode text alternative in the QTI XML. Common mathematical commands become
-symbols such as `Θ`, `≤`, `∈`, `∑`, and `√`; structural constructs such as
-fractions, binomial coefficients, roots, superscripts, and subscripts are
-converted to readable linear text.
+- **QTI 2.1** (IMS Question and Test Interoperability), as a ZIP item-bank
+  package for Canvas.
+- **Learnosity item JSON**, the native item format of WISEflow.
+
+It can also print a problem set as PDFs with one question per page, with and
+without answers. Multiple-choice questions become multiple-response items with
+partial and negative scoring; written problems become essay items. The
+problem sets in `ad-exams/` and `dma-exams/` are examples of the format.
+
+**Web version:** <https://rasmus-pagh.github.io/latex2quiz/> shows the
+problems of a problem set and exports them to QTI or WISEflow, computed
+entirely in the browser: the files are never uploaded. See
+[Browser version](#browser-version-prototype).
+
+## Output formats
+
+**QTI 2.1.** Each question is an `assessmentItem` with a
+`choiceInteraction` (multiple choice) or an `extendedTextInteraction`
+(written problems, one ordered essay per section), and the package has an
+`imsmanifest.xml` with one resource per item. Scoring uses standard
+`mapResponse` mappings: each correct choice adds and each wrong choice
+subtracts, so that selecting nothing or everything gives 0 points. Question
+text, choices and explanations are rendered by LaTeX into PNG images, so
+figures, TikZ, pseudocode and mathematics look as in the printed exam; every
+image has a Unicode text alternative.
+
+**Learnosity JSON for WISEflow.** WISEflow does not publish its import
+format. The format used here has been reverse engineered from item banks
+exported from WISEflow as JSON (an export is in
+`tests/fixtures/wiseflow-export.json`): multiple-choice items use
+Learnosity's `mcq` question type with `partialMatch` scoring (a score per
+correct choice and a penalty per wrong choice), and
+written problems use `longtextV2` essays, or WISEflow's own essay type copied
+from an export with `--essay-template`. Text becomes HTML with mathematics as
+LaTeX for MathJax, so it stays editable in WISEflow; figures and constructs
+without an HTML equivalent become images. Explanations are stored as
+`distractor_rationale` and `sample_answer` metadata.
+
+Only a subset of LaTeX is supported. The exam macros define the structure.
+A problem set without its own preamble may use the packages amsmath,
+amssymb, graphicx, enumitem, xspace, TikZ, calc, fancybox, clrscode3e and
+adjustbox; others can be added with `--preamble`. For the HTML in the WISEflow JSON, text,
+mathematics, lists and common formatting are converted, unknown commands
+keep their text and are reported, and anything else is rendered as an image.
+The web version can compile only the LaTeX packages it bundles (listed in
+`web/texlive-files.txt`); the command line can use any package installed
+locally.
+
+## How the output has been tested
+
+The test suite (`python3 -m unittest discover -s tests`) checks:
+
+- **QTI:** every generated item and the manifest are well-formed XML, the
+  manifest lists exactly the files in the package, each question gets the
+  expected interaction, and the score mappings add up exactly to the
+  question's points (also when they split into thirds).
+- **Learnosity JSON:** the items have the structure, reference consistency,
+  score fields and types of the WISEflow export in `tests/fixtures`
+  (checked by `validate_learnosity.py`, which can also be run on any produced
+  file), and for every problem set in the repository the correct answers and
+  scores agree with the QTI items.
+- **All example problem sets** (22 in Danish and English) parse, and their
+  translations have the same structure as the originals.
+- **The web version** produces the same output as the command line: the QTI
+  XML and the image sizes are identical, and the images differ only in
+  anti-aliasing.
+
+The tests check the files against the formats, not the behaviour of Canvas
+or WISEflow. Always preview imported items and check their points before an
+exam; see [Import caveats](#import-caveats).
 
 ## Requirements
 

@@ -25,7 +25,8 @@
   }
   main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
   h1 { font-size: 1.4rem; margin: 0 0 4px; }
-  .lede { color: var(--muted); margin: 0 0 20px; }
+  .lede { color: var(--muted); margin: 0 0 8px; }
+  .privacy { margin: 0 0 20px; padding: 8px 12px; border-left: 4px solid var(--ok); background: var(--panel); border-radius: 4px; }
   section {
     background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
     padding: 16px; margin-bottom: 16px;
@@ -82,6 +83,7 @@
 <main>
   <h1>latex2quiz converter</h1>
   <p class="lede">Shows the problems of a LaTeX exam (using specific macros) and exports them to Canvas (QTI) or WISEflow, entirely in your browser. Prototype.</p>
+  <p class="privacy"><strong>Everything is computed locally on your computer.</strong> The files you select are read by this page only: no data from them is uploaded or sent anywhere. The page downloads only its own program files (Python, TeX and pdf.js).</p>
 
   <section>
     <h2>Files</h2>
