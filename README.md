@@ -71,9 +71,12 @@ The test suite (`python3 -m unittest discover -s tests`) checks:
   XML and the image sizes are identical, and the images differ only in
   anti-aliasing.
 
-The tests check the files against the formats, not the behaviour of Canvas
-or WISEflow. Always preview imported items and check their points before an
-exam; see [Import caveats](#import-caveats).
+Generated files have also been imported and tested in Canvas (QTI) and in
+WISEflow (Learnosity JSON). In Canvas, multiple-choice scoring does not work
+as intended: Canvas New Quizzes ignores the per-choice scores in the QTI
+mapping and applies its own partial-credit rule, so, for example, selecting
+every choice can earn points (see [Import caveats](#import-caveats)).
+Always preview imported items and check their points before an exam.
 
 ## Requirements
 
