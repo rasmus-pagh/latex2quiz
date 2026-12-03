@@ -10,7 +10,8 @@ online exam systems import:
 
 It can also print a problem set as PDFs with one question per page, with and
 without answers. Multiple-choice questions become multiple-response items with
-partial and negative scoring; written problems become essay items. The
+partial credit, where wrong choices cost points but a question never scores
+below zero; written problems become essay items. The
 problem sets in `ad-exams/` and `dma-exams/` are examples of the format.
 
 **Web version:** <https://rasmus-pagh.github.io/latex2quiz/> shows the
@@ -25,9 +26,10 @@ entirely in the browser: the files are never uploaded. See
 (written problems, one ordered essay per section), and the package has an
 `imsmanifest.xml` with one resource per item. Scoring uses standard
 `mapResponse` mappings: each correct choice adds and each wrong choice
-subtracts, so that selecting nothing or everything gives 0 points. By default
-each option becomes a "yes" and a "no" choice, so that Canvas scores the items
-as intended (see [Import caveats](#import-caveats)). Question
+subtracts, so that selecting nothing or everything gives 0 points, and the
+score of a question is never below 0. By default each option becomes a "yes"
+and a "no" choice, so that Canvas scores the items as intended (see
+[Yes and no choices in QTI](#yes-and-no-choices-in-qti)). Question
 text, choices and explanations are rendered by LaTeX into PNG images, so
 figures, TikZ, pseudocode and mathematics look as in the printed exam; every
 image has a Unicode text alternative.
@@ -77,8 +79,13 @@ Generated files have also been imported and tested in Canvas (QTI) and in
 WISEflow (Learnosity JSON). Canvas New Quizzes ignores the per-choice scores
 in the QTI mapping and applies its own partial-credit rule; the default
 yes/no choices are there to make that rule give the intended scores (see
-[Import caveats](#import-caveats)).
+[Yes and no choices in QTI](#yes-and-no-choices-in-qti)).
 Always preview imported items and check their points before an exam.
+
+Instead of installing the software locally, you can run it in the browser at
+<https://rasmus-pagh.github.io/latex2quiz/>, with nothing to install. The
+browser version is a prototype, however, and less robust than the command
+line; see [Browser version](#browser-version-prototype).
 
 ## Requirements
 
@@ -175,8 +182,9 @@ multiple-response `mcq` with `partialMatch` scoring ("partial match per
 response"): every selected correct choice earns the question value divided by
 the number of correct choices, every selected incorrect choice costs the value
 divided by the number of incorrect choices, and `minScore` clamps the question
-at zero. Written sections become essay questions with `max_score` set to the
-section total. By default they use Learnosity's built-in `longtextV2` type;
+at zero, so the smallest possible score for a question is 0, even if every
+selected choice is wrong. Written sections become essay questions with
+`max_score` set to the section total. By default they use Learnosity's built-in `longtextV2` type;
 `--essay-template` copies WISEflow's custom essay question definition (with
 spell checking and its environment-specific script locations) from an export
 instead. If the essay type does not render MathJax, `--essay-images`
@@ -375,6 +383,8 @@ Now assume that all edge weights are distinct.
   incorrect selections split the same total negative weight. Thus the correct
   choices sum to the question value, the incorrect choices sum to its negative,
   and selecting every choice sums to exactly zero in QTI-compliant scoring.
+- A question never scores below zero, in Canvas and in WISEflow alike: if the
+  selected choices sum to a negative number, the question gives 0 points.
 - The default is 4 points per MC question. Put `\qtipoints{number}` in an MC
   stem to override that question's value. As in the printed exam, the value
   is appended to the MC title as `(4%)`, and the title heads the question
@@ -461,32 +471,46 @@ rejects `longtextV2` essays, export any item bank containing a WISEflow essay
 question and pass it with `--essay-template`.
 
 The QTI package uses standard QTI response mappings, but after importing it
-into Canvas you should preview every item and verify partial/negative scoring
+into Canvas you should preview every item and verify partial scoring
 before using it in an exam. How general feedback (`\forklaring`) is shown also
 depends on the importer.
 
-Canvas New Quizzes does not preserve configurable per-choice weights for a
-multiple-answer item. Its `PartialScore` algorithm awards and deducts the
-question value divided by the number of correct choices for every selected
-correct and incorrect choice. Consequently, selecting every choice can still
-earn points in Canvas when a question has more correct than incorrect choices,
-even though the QTI mapping sums to zero. Canvas offers `Exact Match` as the
-only built-in grading alternative, but that removes all partial credit.
-
-Canvas's rule agrees with the QTI mapping exactly when half of an item's
-choices are correct. By default, therefore, the QTI package lists each
-multiple-choice question's options, numbered, in the question text and gives
-each option two choices, "1: ja" and "1: nej" (yes and no), of which exactly
-one is correct. Each choice is then worth the question's points divided by
-the number of options, added for a correct choice and deducted for a wrong
-one, in Canvas and in the QTI mapping alike; an option answered neither yes
-nor no gives 0. The pairs are never shuffled. `--no-yes-no` exports the
-options themselves as the choices, as before. The option does not affect the
-WISEflow JSON or the PDFs.
+In both Canvas and WISEflow the smallest possible score for a multiple-choice
+question is 0, even if every selected choice is wrong.
 
 The package is intentionally a QTI 2.1 item bank. Exam settings such as time
 limits, appendix tools, release rules, item order, and total grading policy
 remain platform settings and are not inferred from the LaTeX document.
+
+### Yes and no choices in QTI
+
+Canvas New Quizzes does not keep the per-choice scores of the QTI mapping.
+Its `PartialScore` rule gives the question's points divided by the number of
+correct choices for every selected correct choice, and deducts the same
+amount for every selected incorrect choice. A wrong choice therefore costs
+exactly as much as a right choice earns, however many of each the question
+has. That rewards guessing when most choices are correct: on a 4-point
+question with 4 correct choices out of 6, each choice is worth 1 point, and
+selecting all six gives 4 − 2 = 2 points. When most choices are wrong, it
+punishes a single mistake hard. Canvas's only built-in alternative,
+`Exact Match`, removes partial credit altogether.
+
+Canvas's rule gives the intended scores exactly when half of an item's
+choices are correct, which ordinary questions rarely satisfy. By default,
+therefore, the QTI package lists each multiple-choice question's options,
+numbered, in the question text and gives each option two choices, "1: ja"
+and "1: nej" (yes and no), of which exactly one is correct. Students answer
+yes or no for every option. Each choice is then worth the question's points
+divided by the number of options, added for a correct choice and deducted
+for a wrong one, in Canvas and in the QTI mapping alike. An option answered
+neither yes nor no gives 0, and so does answering both yes and no. For
+example, on a 5-point question with 5 options, each right answer earns 1
+point and each wrong answer costs 1 point.
+
+The pairs are never shuffled, so the numbers in the explanations still match
+the options. `--no-yes-no` exports the options themselves as the choices,
+scored by Canvas's rule as described above. The setting does not affect the
+WISEflow JSON, which WISEflow scores as intended, or the PDFs.
 
 ## License
 

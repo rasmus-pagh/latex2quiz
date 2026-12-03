@@ -385,6 +385,8 @@ class XmlTests(unittest.TestCase):
         ns = {"q": latex2quiz.QTI_NS}
         entries = root.findall("q:responseDeclaration/q:mapping/q:mapEntry", ns)
         self.assertEqual(["2", "-4", "2"], [entry.attrib["mappedValue"] for entry in entries])
+        mapping = root.find("q:responseDeclaration/q:mapping", ns)
+        self.assertEqual(("0", "4"), (mapping.attrib["lowerBound"], mapping.attrib["upperBound"]))
         processing = root.find("q:responseProcessing", ns)
         self.assertIn("map_response", processing.attrib["template"])
 

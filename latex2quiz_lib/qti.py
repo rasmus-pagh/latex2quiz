@@ -206,7 +206,7 @@ def build_item_xml(
     mapping_attributes = {
         "defaultValue": "0",
         "upperBound": _number(points),
-        "lowerBound": _number(-points),
+        "lowerBound": "0",
     }
     mapping = ET.SubElement(declaration, _qti("mapping"), mapping_attributes)
     correct_count = sum(correct for _latex, correct in choices)
@@ -237,7 +237,7 @@ def build_item_xml(
             "cardinality": "single",
             "baseType": "float",
             "normalMaximum": _number(points),
-            "normalMinimum": _number(-points),
+            "normalMinimum": "0",
         },
     )
     default_value = ET.SubElement(outcome, _qti("defaultValue"))
