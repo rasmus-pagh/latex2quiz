@@ -121,6 +121,18 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--shuffle", action="store_true", help="allow importers to shuffle answers")
     parser.add_argument(
+        "--yes-no",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help=(
+            "in the QTI package, list each multiple-choice question's options "
+            "in the question text and give each a 'yes' and a 'no' choice, so "
+            "that exactly half the choices are correct and Canvas scores them "
+            "as intended; --no-yes-no exports the options as choices "
+            "(default: --yes-no)"
+        ),
+    )
+    parser.add_argument(
         "--written-lines",
         type=int,
         default=12,
@@ -237,6 +249,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             points=args.points,
             dpi=args.dpi,
             shuffle=args.shuffle,
+            yes_no=args.yes_no,
             include_feedback=not args.no_feedback,
             extra_preamble=extra_preamble,
             written_lines=args.written_lines,

@@ -25,7 +25,9 @@ entirely in the browser: the files are never uploaded. See
 (written problems, one ordered essay per section), and the package has an
 `imsmanifest.xml` with one resource per item. Scoring uses standard
 `mapResponse` mappings: each correct choice adds and each wrong choice
-subtracts, so that selecting nothing or everything gives 0 points. Question
+subtracts, so that selecting nothing or everything gives 0 points. By default
+each option becomes a "yes" and a "no" choice, so that Canvas scores the items
+as intended (see [Import caveats](#import-caveats)). Question
 text, choices and explanations are rendered by LaTeX into PNG images, so
 figures, TikZ, pseudocode and mathematics look as in the printed exam; every
 image has a Unicode text alternative.
@@ -72,10 +74,10 @@ The test suite (`python3 -m unittest discover -s tests`) checks:
   anti-aliasing.
 
 Generated files have also been imported and tested in Canvas (QTI) and in
-WISEflow (Learnosity JSON). In Canvas, multiple-choice scoring does not work
-as intended: Canvas New Quizzes ignores the per-choice scores in the QTI
-mapping and applies its own partial-credit rule, so, for example, selecting
-every choice can earn points (see [Import caveats](#import-caveats)).
+WISEflow (Learnosity JSON). Canvas New Quizzes ignores the per-choice scores
+in the QTI mapping and applies its own partial-credit rule; the default
+yes/no choices are there to make that rule give the intended scores (see
+[Import caveats](#import-caveats)).
 Always preview imported items and check their points before an exam.
 
 ## Requirements
@@ -130,9 +132,9 @@ python3 latex2quiz.py --format pdf --language en -o pdfs ad-exams/english/ad-pro
 
 Every multiple-choice question and every written problem starts on a new page;
 a long problem continues onto the next. The header shows the problem file's
-name and the page number. The version with answers also says "Med svar"
-("With answers") in the header, ticks the correct choices, and prints the
-explanations (leave them out with `--no-feedback`). The PDFs contain only the
+name without `.tex` and the page number. The version with answers also says
+"Med svar" ("With answers") in the header, ticks the correct choices, and
+prints the explanations (leave them out with `--no-feedback`). The PDFs contain only the
 problems; use the folder's `template.tex` for an exam with a front page.
 `--language` sets the language of the header and labels (default `da`).
 
@@ -470,6 +472,17 @@ correct and incorrect choice. Consequently, selecting every choice can still
 earn points in Canvas when a question has more correct than incorrect choices,
 even though the QTI mapping sums to zero. Canvas offers `Exact Match` as the
 only built-in grading alternative, but that removes all partial credit.
+
+Canvas's rule agrees with the QTI mapping exactly when half of an item's
+choices are correct. By default, therefore, the QTI package lists each
+multiple-choice question's options, numbered, in the question text and gives
+each option two choices, "1: ja" and "1: nej" (yes and no), of which exactly
+one is correct. Each choice is then worth the question's points divided by
+the number of options, added for a correct choice and deducted for a wrong
+one, in Canvas and in the QTI mapping alike; an option answered neither yes
+nor no gives 0. The pairs are never shuffled. `--no-yes-no` exports the
+options themselves as the choices, as before. The option does not affect the
+WISEflow JSON or the PDFs.
 
 The package is intentionally a QTI 2.1 item bank. Exam settings such as time
 limits, appendix tools, release rules, item order, and total grading policy

@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 import xml.etree.ElementTree as ET
 from decimal import Decimal
-from typing import List, Optional, Sequence
+from typing import List, Optional, Sequence, Tuple
 
 from .alttext import latex_to_plain
 from .model import Question, RenderedImage, WrittenSection
@@ -64,7 +64,27 @@ def mc_title(question: Question, default_points: float) -> str:
     return latex_to_plain(mc_title_latex(question, default_points))
 
 
-def _mc_instruction(question: Question, language: str) -> str:
+def _mc_instruction(
+    question: Question, language: str, yes_no: bool = False
+) -> str:
+    if yes_no:
+        if language.startswith("da"):
+            first = (
+                "Der er præcis ét korrekt svar. "
+                if question.kind == "single"
+                else ""
+            )
+            return (
+                first
+                + "Vælg ja ved hver korrekt svarmulighed og nej ved hver forkert. "
+                "En svarmulighed uden ja eller nej giver 0 point."
+            )
+        first = "Exactly one answer is correct. " if question.kind == "single" else ""
+        return (
+            first
+            + "Select yes for each correct option and no for each incorrect one. "
+            "An option with neither yes nor no gives 0 points."
+        )
     if language.startswith("da"):
         if question.kind == "single":
             return "Der er præcis ét korrekt svar, men du må vælge flere."
@@ -75,15 +95,53 @@ def _mc_instruction(question: Question, language: str) -> str:
 
 
 def _mc_stem_latex(
-    question: Question, language: str, default_points: float = 4.0
+    question: Question,
+    language: str,
+    default_points: float = 4.0,
+    yes_no: bool = False,
 ) -> str:
-    """The question text with its heading first and the instruction last."""
+    """The question text with its heading first and the instruction last.
+
+    With ``yes_no`` the options are listed, numbered, in the question text,
+    since the choices themselves are only "yes" and "no" for each number.
+    """
+    options = ""
+    if yes_no:
+        options = (
+            "\n\\begin{enumerate}\n"
+            + "".join(rf"\item {answer.latex}" + "\n" for answer in question.answers)
+            + "\\end{enumerate}\n"
+        )
     return (
         heading_latex(mc_title_latex(question, default_points))
         + question.stem
+        + options
         + r"\par\medskip\noindent "
-        + _mc_instruction(question, language)
+        + _mc_instruction(question, language, yes_no)
     )
+
+
+def mc_choices(
+    question: Question, language: str = "da", yes_no: bool = False
+) -> List[Tuple[str, bool]]:
+    """The choices of an item as (LaTeX, correct) pairs.
+
+    Without ``yes_no`` these are the options themselves.  With ``yes_no``
+    each option ``i`` becomes two choices, "i: yes" and "i: no", of which
+    exactly one is correct, so exactly half of the choices are correct.
+    Canvas New Quizzes grades a multiple-answer item by adding or deducting
+    the item's points divided by the number of correct choices for each
+    selected choice, and that agrees with the QTI mapping only when half of
+    the choices are correct.
+    """
+    if not yes_no:
+        return [(answer.latex, answer.correct) for answer in question.answers]
+    yes, no = ("ja", "nej") if language.startswith("da") else ("yes", "no")
+    choices: List[Tuple[str, bool]] = []
+    for index, answer in enumerate(question.answers, start=1):
+        choices.append((f"{index}: {yes}", answer.correct))
+        choices.append((f"{index}: {no}", not answer.correct))
+    return choices
 
 
 def heading_latex(title: str) -> str:
@@ -113,9 +171,14 @@ def build_item_xml(
     language: str,
     shuffle: bool,
     include_feedback: bool,
+    yes_no: bool = False,
 ) -> ET.ElementTree:
+    """Build one multiple-choice item; see ``mc_choices`` for ``yes_no``."""
     qid = f"q{question.number:03d}"
     points = _effective_points(question.points, default_points)
+    choices = mc_choices(question, language, yes_no)
+    # The yes and no choices for an option must stay next to each other.
+    shuffle = shuffle and not yes_no
     root = ET.Element(
         _qti("assessmentItem"),
         {
@@ -134,8 +197,8 @@ def build_item_xml(
         {"identifier": "RESPONSE", "cardinality": "multiple", "baseType": "identifier"},
     )
     correct_response = ET.SubElement(declaration, _qti("correctResponse"))
-    for answer_index, answer in enumerate(question.answers, start=1):
-        if answer.correct:
+    for answer_index, (_latex, correct) in enumerate(choices, start=1):
+        if correct:
             ET.SubElement(correct_response, _qti("value")).text = (
                 f"{qid}_a{answer_index:03d}"
             )
@@ -146,12 +209,12 @@ def build_item_xml(
         "lowerBound": _number(-points),
     }
     mapping = ET.SubElement(declaration, _qti("mapping"), mapping_attributes)
-    correct_count = sum(answer.correct for answer in question.answers)
-    incorrect_count = len(question.answers) - correct_count
+    correct_count = sum(correct for _latex, correct in choices)
+    incorrect_count = len(choices) - correct_count
     correct_values = iter(_split_mapping_total(points, correct_count))
     incorrect_values = iter(_split_mapping_total(-points, incorrect_count))
-    for answer_index, answer in enumerate(question.answers, start=1):
-        if answer.correct:
+    for answer_index, (_latex, correct) in enumerate(choices, start=1):
+        if correct:
             mapped_value = next(correct_values)
         elif incorrect_count:
             mapped_value = next(incorrect_values)
@@ -196,11 +259,11 @@ def build_item_xml(
         {
             "responseIdentifier": "RESPONSE",
             "shuffle": "true" if shuffle else "false",
-            "maxChoices": str(len(question.answers)),
+            "maxChoices": str(len(choices)),
             "minChoices": "0",
         },
     )
-    for answer_index, _answer in enumerate(question.answers, start=1):
+    for answer_index in range(1, len(choices) + 1):
         aid = f"{qid}_a{answer_index:03d}"
         choice = ET.SubElement(
             interaction,
@@ -370,6 +433,7 @@ def build_manifest(
     include_feedback: bool,
     title: str = "LaTeX question bank",
     language: str = "en",
+    yes_no: bool = False,
 ) -> ET.ElementTree:
     root = ET.Element(
         _imscp("manifest"),
@@ -403,7 +467,8 @@ def build_manifest(
         )
         ET.SubElement(resource, _imscp("file"), {"href": item_path})
         ET.SubElement(resource, _imscp("file"), {"href": f"items/assets/{qid}-stem.png"})
-        for answer_index in range(1, len(question.answers) + 1):
+        choice_count = len(question.answers) * (2 if yes_no else 1)
+        for answer_index in range(1, choice_count + 1):
             ET.SubElement(
                 resource,
                 _imscp("file"),

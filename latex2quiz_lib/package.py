@@ -24,7 +24,7 @@ from .model import (
     ConversionError, Question, RenderedImage, RenderRequest, WrittenSection,
 )
 from .qti import (
-    LOM_NS, XSI_NS, _mc_stem_latex, build_item_xml, build_manifest,
+    LOM_NS, XSI_NS, _mc_stem_latex, build_item_xml, build_manifest, mc_choices,
     build_written_item_xml,
 )
 from .render import render_latex
@@ -123,20 +123,22 @@ def _render_requests(
     include_feedback: bool,
     language: str = "da",
     default_points: float = 4.0,
+    yes_no: bool = False,
 ) -> List[RenderRequest]:
     requests: List[RenderRequest] = []
     for question in questions:
         qid = f"q{question.number:03d}"
-        stem = _mc_stem_latex(question, language, default_points)
+        stem = _mc_stem_latex(question, language, default_points, yes_no)
         requests.append(
             RenderRequest(f"{qid}-stem", stem, latex_to_plain(stem))
         )
-        for answer_index, answer in enumerate(question.answers, start=1):
+        choices = mc_choices(question, language, yes_no)
+        for answer_index, (latex, _correct) in enumerate(choices, start=1):
             requests.append(
                 RenderRequest(
                     f"{qid}-answer-{answer_index:03d}",
-                    answer.latex,
-                    latex_to_plain(answer.latex),
+                    latex,
+                    latex_to_plain(latex),
                 )
             )
         if include_feedback and question.feedback:
@@ -365,8 +367,13 @@ def convert(
     essay_images: bool = False,
     html_dpi: Optional[int] = None,
     essay_parts: bool = True,
+    yes_no: bool = False,
 ) -> Tuple[int, int, int, int, List[str]]:
     """Write a QTI package to ``output_path`` and/or Learnosity JSON.
+
+    ``yes_no`` affects only the QTI package: each option of a
+    multiple-choice question becomes a "yes" and a "no" choice (see
+    ``qti.mc_choices``).
 
     Either destination may be ``None`` to skip that format.  The returned
     image count covers both formats.
@@ -386,7 +393,8 @@ def convert(
     if output_path is not None:
         requests.extend(
             _render_requests(
-                questions, written_sections, include_feedback, language, points
+                questions, written_sections, include_feedback, language, points,
+                yes_no,
             )
         )
     fragments: Dict[str, str] = {}
@@ -453,6 +461,7 @@ def convert(
                 language,
                 shuffle,
                 include_feedback,
+                yes_no,
             )
             _write_xml(tree, items_dir / f"{qid}.xml")
         for section in written_sections:
@@ -473,6 +482,7 @@ def convert(
             include_feedback,
             title=title,
             language=language,
+            yes_no=yes_no,
         )
         expected_resources = len(questions) + len(written_sections)
         _write_xml(manifest, package_dir / "imsmanifest.xml")

@@ -1,8 +1,9 @@
 """Write printable PDFs of a problem set, one question per page.
 
 Each multiple-choice question and each written problem starts on a new page.
-The header shows the problem file's name and the page number.  The version
-with answers marks the correct choices and prints the explanations.
+The header shows the problem file's name without its extension and the page
+number.  The version with answers marks the correct choices and prints the
+explanations.
 """
 from __future__ import annotations
 
@@ -177,7 +178,7 @@ def convert_pdf(
     paths = pdf_output_paths(input_path, output_dir)
     for path, with_answers in zip(paths, (False, True)):
         document = pdf_document_source(
-            source, input_path.name, questions, written_sections, with_answers,
+            source, input_path.stem, questions, written_sections, with_answers,
             language, points, include_feedback, extra_preamble,
         )
         compile_pdf(input_path, document, path)

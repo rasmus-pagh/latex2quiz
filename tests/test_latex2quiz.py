@@ -316,6 +316,45 @@ class XmlTests(unittest.TestCase):
         self.assertEqual(["-2", "4", "-2"], [entry.attrib["mappedValue"] for entry in entries])
         self.assertIsNotNone(root.find("q:modalFeedback", ns))
 
+    def test_yes_no_gives_each_option_a_yes_and_a_no_choice(self):
+        ns = {"q": latex2quiz.QTI_NS}
+        for request in latex2quiz._render_requests(
+            self.questions, self.written_sections, True, "da", 4.0, True
+        ):
+            path = self.root / f"yes-no-{request.key}.png"
+            path.write_bytes(b"not needed by XML builder")
+            self.rendered[request.key] = latex2quiz.RenderedImage(path, request.alt, 100, 20)
+        for question in self.questions:
+            root = latex2quiz.build_item_xml(
+                question, self.rendered, 4.0, "da", True, True, True
+            ).getroot()
+            options = len(question.answers)
+            entries = root.findall("q:responseDeclaration/q:mapping/q:mapEntry", ns)
+            self.assertEqual(2 * options, len(entries))
+            values = [float(entry.attrib["mappedValue"]) for entry in entries]
+            expected = []
+            for answer in question.answers:
+                yes = 4.0 / options if answer.correct else -4.0 / options
+                expected += [yes, -yes]
+            for value, wanted in zip(values, expected):
+                self.assertAlmostEqual(wanted, value)
+            correct = root.findall("q:responseDeclaration/q:correctResponse/q:value", ns)
+            self.assertEqual(options, len(correct))
+            interaction = root.find("q:itemBody/q:choiceInteraction", ns)
+            # The pairs must stay together, so shuffling is turned off.
+            self.assertEqual("false", interaction.attrib["shuffle"])
+            self.assertEqual(str(2 * options), interaction.attrib["maxChoices"])
+        requests = {
+            request.key: request.latex
+            for request in latex2quiz._render_requests(
+                self.questions, self.written_sections, True, "da", 4.0, True
+            )
+        }
+        self.assertIn("\\begin{enumerate}", requests["q001-stem"])
+        self.assertIn("Vælg ja ved hver korrekt svarmulighed", requests["q001-stem"])
+        self.assertEqual("1: ja", requests["q001-answer-001"])
+        self.assertEqual("1: nej", requests["q001-answer-002"])
+
     def test_mc_instruction_is_part_of_the_rendered_stem(self):
         requests = latex2quiz._render_requests(
             self.questions, self.written_sections, True, "da"
@@ -1174,9 +1213,14 @@ class BrowserBridgeTests(unittest.TestCase):
             self.assertTrue(Path(image["path"]).is_file())
             self.assertEqual((96, 48), (image["width"], image["height"]))
             self.assertTrue(image["alt"])
-        # The same images serve a QTI conversion: no second rendering.
-        converted = self.web.run([str(source), "--language", "en"])
+        # The same images serve a QTI conversion without yes/no choices: no
+        # second rendering.
+        converted = self.web.run([str(source), "--language", "en", "--no-yes-no"])
         self.assertEqual(("done", 0), (converted["status"], converted["code"]), converted)
+        # With the default yes/no choices the options move into the question
+        # text, so the stems are rendered again.
+        yes_no = self.web.run([str(source), "--language", "en"])
+        self.assertEqual("render", yes_no["status"])
 
     def test_preview_reports_source_errors(self):
         source = Path(self.temporary.name) / "broken.tex"

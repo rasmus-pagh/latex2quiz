@@ -76,6 +76,7 @@ from latex2quiz_lib.qti import (
     mc_title,
     _mc_instruction,
     _mc_stem_latex,
+    mc_choices,
     heading_latex,
     _add_image,
     build_item_xml,
