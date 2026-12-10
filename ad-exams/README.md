@@ -9,8 +9,9 @@ and Data Structures), course code NDAA04010U, at the University of Copenhagen
   specific to one edition of the course, using `\placeholder{...}` instead.
 
 Each folder has a `template.tex` that turns a problem set into a complete
-exam PDF, with or without answers. The [main README](../README.md) describes
-the templates, the macros, and how to convert a problem set to QTI or WISEflow.
+exam PDF, with or without answers. The templates and macros are described in
+[Authoring format](../docs/authoring.md), and converting a problem set to QTI
+or WISEflow in [Command-line use](../docs/usage.md).
 
 Next to each problem set are the files generated from it with `latex2quiz.py`:
 `-qti.zip` (QTI 2.1 for Canvas), `-learnosity.json` (WISEflow), and
