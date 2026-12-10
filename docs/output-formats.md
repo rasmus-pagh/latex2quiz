@@ -10,7 +10,7 @@ per section), and the package has an `imsmanifest.xml` with one resource per
 item. Question text, choices and explanations are rendered by LaTeX into PNG
 images, so figures, TikZ, pseudocode and mathematics look as in the printed
 exam; every image has a Unicode text alternative. Explanations
-(`\forklaring`) become general feedback.
+(`\explanation`) become general feedback.
 
 Scoring uses standard `mapResponse` mappings: each correct choice adds and
 each wrong choice subtracts, so that selecting nothing or everything gives 0
@@ -88,7 +88,7 @@ total. By default they use Learnosity's built-in `longtextV2` type;
 spell checking and its environment-specific script locations) from an export
 instead. If the essay type does not render MathJax, `--essay-images` renders
 each written question as one image, as in the QTI package, while keeping the
-explanation as HTML. Each `\punkt` becomes its own essay question inside the
+explanation as HTML. Each `\subquestion` becomes its own essay question inside the
 section's item, answered and graded separately: a part keeps its
 `\qtipoints` value, and the rest of the section total is shared by the other
 parts in whole points, earlier parts rounded up and later parts down (11
@@ -98,7 +98,7 @@ each. The shared context still appears once, before part a). `--essay-single`
 gives each section one essay question and one response field instead, as in
 the QTI package.
 
-`\forklaring` text is stored as `distractor_rationale` (MC) or
+`\explanation` text is stored as `distractor_rationale` (MC) or
 `sample_answer` (essay) metadata. Scores are rounded once, to three decimals
 as WISEflow stores them. Item and question references are fresh UUID4 values
 on every run, as in WISEflow's own exports; apart from them and the
@@ -126,7 +126,7 @@ been imported and tested in both, but always preview imported items and check
 their points before an exam.
 
 - **Canvas:** verify partial scoring on a few items. How general feedback
-  (`\forklaring`) is shown depends on the importer and on the quiz's result
+  (`\explanation`) is shown depends on the importer and on the quiz's result
   settings.
 - **WISEflow:** the JSON mirrors the structure of a WISEflow item export, but
   the import has not been verified against every WISEflow release. Preview

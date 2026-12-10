@@ -33,17 +33,20 @@ A minimal problem:
 
 ```tex
 \multiplechoicestart
-\spoergsmaal{Asymptotic growth}
+\question{Asymptotic growth}
 Which function grows fastest as $n \to \infty$?
-\etsvar
-\mulighederstart
-\svar $n^2$
-\svar $2^n$ \korrekt
-\svar $n \log n$
-\mulighederslut
-\forklaring{Exponential growth eventually dominates every polynomial.}
-\multiplechoiceslut
+\oneanswer
+\optionsstart
+\answer $n^2$
+\answer $2^n$ \correct
+\answer $n \log n$
+\optionsend
+\explanation{Exponential growth eventually dominates every polynomial.}
+\multiplechoiceend
 ```
+
+The Danish macro names (`\spoergsmaal`, `\svar`, `\korrekt`, ...) work as
+well; see [Authoring format](docs/authoring.md#english-macro-names).
 
 In Canvas, each option becomes a "yes" and a "no" choice by default, because
 that is the only way to make Canvas score multiple-answer questions as

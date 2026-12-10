@@ -60,7 +60,7 @@ python3 latex2quiz.py --format learnosity --essay-template WISEflow-export.json 
 Related options: `--html-dpi` (resolution of figures embedded in the HTML,
 default 384), `--essay-images` (render each written question as one image)
 and `--essay-single` (one response field per written section instead of one
-per `\punkt`). See [Output formats](output-formats.md#learnosity-json-for-wiseflow).
+per `\subquestion`). See [Output formats](output-formats.md#learnosity-json-for-wiseflow).
 
 Before uploading, check a produced file mechanically:
 

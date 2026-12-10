@@ -11,39 +11,42 @@ fragment:
 
 \multiplechoicestart
 
-\spoergsmaal{Asymptotic growth}
+\question{Asymptotic growth}
 Which function grows fastest as $n \to \infty$?
-\etsvar
+\oneanswer
 \qtipoints{2}
-\mulighederstart
-\svar $n^2$
-\svar $2^n$ \korrekt
-\svar $n \log n$
-\mulighederslut
-\forklaring{Exponential growth eventually dominates every polynomial.}
+\optionsstart
+\answer $n^2$
+\answer $2^n$ \correct
+\answer $n \log n$
+\optionsend
+\explanation{Exponential growth eventually dominates every polynomial.}
 
-\multiplechoiceslut
+\multiplechoiceend
 
 \section*{Written questions}
 \section{Proofs}\qtipoints{10}
 Let $G=(V,E)$ be a connected graph. The following diagram and definitions are
 shared by all parts of this problem.
 
-\punkt{a)}{Prove that $G$ has a spanning tree.}
-\forklaring{One possible proof starts with a depth-first traversal.}
+\subquestion{a)}{Prove that $G$ has a spanning tree.}
+\explanation{One possible proof starts with a depth-first traversal.}
 
 Now assume that all edge weights are distinct.
-\punkt{b)}
+\subquestion{b)}
 {Prove that the minimum spanning tree is unique.}
 ```
 
 Only a subset of LaTeX is supported; the exam macros define the structure.
+This page uses the English macro names; the Danish ones (`\spoergsmaal`,
+`\svar`, `\korrekt`, ...) work the same way, see
+[English macro names](#english-macro-names).
 
 ## Multiple-choice questions
 
-- `\etsvar` must have exactly one `\korrekt` answer, but it is exported as a
+- `\oneanswer` must have exactly one `\correct` answer, but it is exported as a
   multiple-response interaction so candidates may select several choices.
-- `\fleresvar` may have several correct answers and is also exported as a
+- `\multipleanswers` may have several correct answers and is also exported as a
   multiple-response interaction.
 - For both markers, correct selections split the available points equally and
   incorrect selections split the same total negative weight. Thus the correct
@@ -58,17 +61,15 @@ Only a subset of LaTeX is supported; the exam macros define the structure.
   formats.
 - If an old question has neither type marker, the converter infers its type
   from the number of correct answers and prints a warning.
-- `\itxsvar{...}` is accepted for backward compatibility and ignored; the
-  actual LaTeX answer is rendered.
-- `\forklaring{...}` is optional and becomes general feedback. Use
+- `\explanation{...}` is optional and becomes general feedback. Use
   `--no-feedback` to leave all explanations out of a student-facing package.
   Explanations that refer to options by number rely on the written order, so
   avoid `--shuffle` for them.
 
 ## Written problems
 
-Every ordinary `\section{...}` after `\multiplechoiceslut` becomes one written
-section and one QTI 2.1 essay item with a single response field. All `\punkt`
+Every ordinary `\section{...}` after `\multiplechoiceend` becomes one written
+section and one QTI 2.1 essay item with a single response field. All `\subquestion`
 prompts in the section are rendered in source order before that field, so the
 shared context appears once and the section cannot be shuffled internally.
 `--shuffle` affects MC choices only.
@@ -77,13 +78,13 @@ shared context appears once and the section cannot be shuffled internally.
   once before the first subquestion. Material inserted between parts (a) and
   (b) appears once before part (b). Context, earlier prompts, and solutions
   are not repeated across subquestions.
-- Putting the second `\punkt` argument on the next line, as many archived
+- Putting the second `\subquestion` argument on the next line, as many archived
   exams do, is equivalent. A genuinely unbraced prompt extending to the next
-  `\forklaring` or `\punkt` is accepted as well.
+  `\explanation` or `\subquestion` is accepted as well.
 - Points: put `\qtipoints{number}` immediately after `\section{...}` to set
   the section total. Existing trailing title markers such as `(9\%)` are
   recognized as the total automatically. If neither is present, the total is
-  the sum of `--points` (default 4) per `\punkt`; individual `\punkt` prompts
+  the sum of `--points` (default 4) per `\subquestion`; individual `\subquestion` prompts
   may override their contribution with `\qtipoints{number}`. Defining the
   command as shown above keeps it invisible when compiling the printed exam.
   The command is optional, so archived exams need no conversion.
@@ -105,7 +106,6 @@ may even mix them:
 | `\forklaring` | `\explanation` |
 | `\multiplechoiceslut` | `\multiplechoiceend` (`\multiplechoicestart` is unchanged) |
 | `\punkt` | `\subquestion` |
-| `\itxsvar` | `\itxanswer` |
 | `\sideskift` | `\pageshift` |
 | `\mcprocent` | `\mcpercent` |
 | `\svarside` / `\medsvar` | `\answerpage` / `\withanswers` |
