@@ -3,7 +3,8 @@
 Each multiple-choice question and each written problem starts on a new page.
 The header shows the problem file's name without its extension and the page
 number.  The version with answers marks the correct choices and prints the
-explanations.
+explanations.  Optional header and footer images open every problem and close
+it at the bottom of its (last) page.
 """
 from __future__ import annotations
 
@@ -12,8 +13,9 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import Optional, Sequence, Tuple
+from typing import Dict, Mapping, Optional, Sequence, Tuple
 
+from .frames import NO_FRAME, Frame
 from .model import ConversionError, Question, WrittenSection
 from .qti import _mc_stem_latex
 from .render import document_preamble, render_failure_message
@@ -90,8 +92,13 @@ def pdf_document_source(
     default_points: float = 4.0,
     include_feedback: bool = True,
     extra_preamble: str = "",
+    frame: Frame = NO_FRAME,
 ) -> str:
-    """The LaTeX document with one page per question and written problem."""
+    """The LaTeX document with one page per question and written problem.
+
+    The images of ``frame`` are expected in the build directory under the
+    names given by ``frame_files``.
+    """
     labels = _labels(language)
     centre = labels["with_answers"] if with_answers else ""
     pieces = [
@@ -109,8 +116,19 @@ def pdf_document_source(
         rf"\fancyhead[L]{{\texttt{{{_latex_escape(filename)}}}}}",
         rf"\fancyhead[C]{{{centre}}}",
         rf"\fancyhead[R]{{{labels['page']} \thepage}}",
-        r"\begin{document}",
     ]
+    if frame.images():
+        pieces.append(r"\usepackage{graphicx}")
+    pieces.append(r"\begin{document}")
+    names = frame_files(frame)
+    before = (
+        rf"\noindent\includegraphics[width=\linewidth]{{{names['header']}}}\par\medskip"
+        if "header" in names else ""
+    )
+    after = (
+        rf"\par\vspace*{{\fill}}\noindent\includegraphics[width=\linewidth]{{{names['footer']}}}"
+        if "footer" in names else ""
+    )
     pages = [
         (f"q{question.number:03d}",
          _mc_page(question, with_answers, include_feedback, language, default_points))
@@ -123,20 +141,31 @@ def pdf_document_source(
     for index, (key, page) in enumerate(pages):
         if index:
             pieces.append(r"\clearpage")
-        pieces.extend([f"% qti-render: {key}", page])
+        pieces.extend([f"% qti-render: {key}", before + page + after])
     pieces.append(r"\end{document}")
     return "\n".join(pieces) + "\n"
 
 
-def compile_pdf(source_path: Path, document: str, output_path: Path) -> None:
+def frame_files(frame: Frame) -> Dict[str, str]:
+    """The build-directory file names of the header and footer images, by role."""
+    return {role: f"latex2quiz-{role}{image.suffix}" for role, image in frame.images()}
+
+
+def compile_pdf(
+    source_path: Path, document: str, output_path: Path,
+    files: Optional[Mapping[str, Path]] = None,
+) -> None:
     """Compile ``document`` with pdflatex, finding included files next to
-    ``source_path``, and write the PDF to ``output_path``."""
+    ``source_path``, and write the PDF to ``output_path``.  ``files`` maps
+    names in the build directory to files copied there first."""
     pdflatex = shutil.which("pdflatex")
     if not pdflatex:
         raise ConversionError("Missing required command: pdflatex. Install a TeX distribution.")
     with tempfile.TemporaryDirectory(prefix="latex2quiz-pdf-") as temporary:
         build_dir = Path(temporary)
         (build_dir / "render.tex").write_text(document, encoding="utf-8")
+        for name, path in (files or {}).items():
+            shutil.copyfile(path, build_dir / name)
         environment = os.environ.copy()
         texinputs = str(source_path.parent.resolve()) + "//" + os.pathsep
         environment["TEXINPUTS"] = texinputs + environment.get("TEXINPUTS", "")
@@ -163,6 +192,7 @@ def convert_pdf(
     include_feedback: bool = True,
     extra_preamble: str = "",
     output_dir: Optional[Path] = None,
+    frame: Frame = NO_FRAME,
 ) -> Tuple[Path, Path, int, int]:
     """Write the PDFs without and with answers.
 
@@ -179,7 +209,10 @@ def convert_pdf(
     for path, with_answers in zip(paths, (False, True)):
         document = pdf_document_source(
             source, input_path.stem, questions, written_sections, with_answers,
-            language, points, include_feedback, extra_preamble,
+            language, points, include_feedback, extra_preamble, frame,
         )
-        compile_pdf(input_path, document, path)
+        files = {
+            frame_files(frame)[role]: image.path for role, image in frame.images()
+        }
+        compile_pdf(input_path, document, path, files)
     return paths[0], paths[1], len(questions), len(written_sections)

@@ -8,6 +8,7 @@ import textwrap
 from pathlib import Path
 from typing import Optional, Sequence
 
+from .frames import Frame
 from .model import ConversionError
 from .package import convert
 from .pdf import convert_pdf
@@ -145,6 +146,18 @@ def _parser() -> argparse.ArgumentParser:
         help="append packages or macro definitions from this file while rendering",
     )
     parser.add_argument(
+        "--header-image",
+        type=Path,
+        metavar="FILE",
+        help="PNG or JPEG image shown above every problem, at the width of the text",
+    )
+    parser.add_argument(
+        "--footer-image",
+        type=Path,
+        metavar="FILE",
+        help="PNG or JPEG image shown below every problem, at the width of the text",
+    )
+    parser.add_argument(
         "--check",
         action="store_true",
         help="validate and summarize the source without rendering or writing a package",
@@ -166,6 +179,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     input_path: Path = args.input
     if not input_path.is_file():
         parser.error(f"input file does not exist: {input_path}")
+    for image_path in (args.header_image, args.footer_image):
+        if image_path is not None and not image_path.is_file():
+            parser.error(f"image file does not exist: {image_path}")
 
     try:
         source = input_path.read_text(encoding="utf-8")
@@ -188,6 +204,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 print(f"warning: {warning}", file=sys.stderr)
             return 0
 
+        frame = Frame.load(args.header_image, args.footer_image)
         if args.format == "pdf":
             if args.json_output or args.essay_template:
                 parser.error("--json-output and --essay-template are not used with --format pdf")
@@ -202,6 +219,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     args.preamble.read_text(encoding="utf-8") if args.preamble else ""
                 ),
                 output_dir=args.output,
+                frame=frame,
             )
             print(
                 f"Wrote {without_path} and {with_path} with {mc_count} "
@@ -258,6 +276,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             essay_images=args.essay_images,
             html_dpi=args.html_dpi,
             essay_parts=not args.essay_single,
+            frame=frame,
         )
         for warning in warnings:
             print(f"warning: {warning}", file=sys.stderr)

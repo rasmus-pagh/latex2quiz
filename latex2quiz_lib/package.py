@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
@@ -12,6 +13,7 @@ from pathlib import Path, PurePosixPath
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 from .alttext import latex_to_plain
+from .frames import NO_FRAME, Frame
 from .htmltext import (
     IMAGE_ENVIRONMENT, HtmlConverter, expand_macros, extract_macros,
     figure_latex, section_labels, unwrap_paragraph,
@@ -270,7 +272,11 @@ def build_learnosity_bank(
     essay_template: Optional[Dict[str, object]] = None,
     labels: Optional[Dict[str, str]] = None,
     essay_parts: bool = True,
+    frame: Frame = NO_FRAME,
 ) -> Tuple[Dict[str, object], Set[str]]:
+    """The Learnosity bank; the header and footer images of ``frame`` open and
+    close the text of every problem (for a multiple-choice question, the
+    footer comes after the question text, as the options follow it)."""
     unknown: Set[str] = set()
     items: List[Dict[str, object]] = []
 
@@ -288,7 +294,7 @@ def build_learnosity_bank(
         items.append(
             build_mc_item(
                 question,
-                html_of(f"{qid}-stem"),
+                frame.html_around(html_of(f"{qid}-stem")),
                 options,
                 html_of(feedback_key)
                 if feedback_key in fragments
@@ -305,10 +311,15 @@ def build_learnosity_bank(
                 f"{qid}-part-{subquestion.number:03d}"
                 for subquestion in section.subquestions
             ]
+            part_stimuli = [html_of(key) for key in part_keys]
+            if part_stimuli:
+                # The header opens the first part and the footer closes the last.
+                part_stimuli[0] = Frame(header=frame.header).html_around(part_stimuli[0])
+                part_stimuli[-1] = Frame(footer=frame.footer).html_around(part_stimuli[-1])
             items.append(
                 build_written_parts_item(
                     section,
-                    [html_of(key) for key in part_keys],
+                    part_stimuli,
                     [
                         html_of(f"{key}-feedback") if f"{key}-feedback" in fragments else None
                         for key in part_keys
@@ -327,7 +338,7 @@ def build_learnosity_bank(
         items.append(
             build_written_item(
                 section,
-                stimulus,
+                frame.html_around(stimulus),
                 html_of(feedback_key)
                 if feedback_key in fragments
                 else None,
@@ -368,12 +379,14 @@ def convert(
     html_dpi: Optional[int] = None,
     essay_parts: bool = True,
     yes_no: bool = False,
+    frame: Frame = NO_FRAME,
 ) -> Tuple[int, int, int, int, List[str]]:
     """Write a QTI package to ``output_path`` and/or Learnosity JSON.
 
     ``yes_no`` affects only the QTI package: each option of a
     multiple-choice question becomes a "yes" and a "no" choice (see
-    ``qti.mc_choices``).
+    ``qti.mc_choices``).  The header and footer images of ``frame`` come
+    before and after every problem, in both formats.
 
     Either destination may be ``None`` to skip that format.  The returned
     image count covers both formats.
@@ -432,6 +445,7 @@ def convert(
                 essay_template,
                 section_labels(source),
                 essay_parts,
+                frame,
             )
             if unknown:
                 names = ", ".join("\\" + name for name in sorted(unknown))
@@ -462,6 +476,7 @@ def convert(
                 shuffle,
                 include_feedback,
                 yes_no,
+                frame,
             )
             _write_xml(tree, items_dir / f"{qid}.xml")
         for section in written_sections:
@@ -473,6 +488,7 @@ def convert(
                 language,
                 include_feedback,
                 written_lines,
+                frame,
             )
             _write_xml(tree, items_dir / f"{qid}.xml")
         manifest = build_manifest(
@@ -483,7 +499,10 @@ def convert(
             title=title,
             language=language,
             yes_no=yes_no,
+            frame=frame,
         )
+        for (_role, image), name in zip(frame.images(), frame.asset_names()):
+            shutil.copyfile(image.path, assets_dir / name)
         expected_resources = len(questions) + len(written_sections)
         _write_xml(manifest, package_dir / "imsmanifest.xml")
         for request in requests:

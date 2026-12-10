@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import List, Optional, Sequence, Tuple
 
 from .alttext import latex_to_plain
+from .frames import NO_FRAME, TEXT_CSS_WIDTH, Frame
 from .model import Question, RenderedImage, WrittenSection
 
 QTI_NS = "http://www.imsglobal.org/xsd/imsqti_v2p1"
@@ -164,6 +165,25 @@ def _add_image(parent: ET.Element, image: RenderedImage, relative_path: str) -> 
     )
 
 
+def _add_frame_image(parent: ET.Element, frame: Frame, role: str, width: int) -> None:
+    """Add the header or footer image of ``frame``, ``width`` CSS pixels wide."""
+    image = frame.header if role == "header" else frame.footer
+    if image is None:
+        return
+    css_width, css_height = image.css_size(width)
+    wrapper = ET.SubElement(parent, _qti("div"))
+    ET.SubElement(
+        wrapper,
+        _qti("img"),
+        {
+            "src": f"assets/{role}{image.suffix}",
+            "alt": "",
+            "width": str(css_width),
+            "height": str(css_height),
+        },
+    )
+
+
 def build_item_xml(
     question: Question,
     rendered: dict[str, RenderedImage],
@@ -172,8 +192,12 @@ def build_item_xml(
     shuffle: bool,
     include_feedback: bool,
     yes_no: bool = False,
+    frame: Frame = NO_FRAME,
 ) -> ET.ElementTree:
-    """Build one multiple-choice item; see ``mc_choices`` for ``yes_no``."""
+    """Build one multiple-choice item; see ``mc_choices`` for ``yes_no``.
+
+    The images of ``frame`` come before the question and after the choices.
+    """
     qid = f"q{question.number:03d}"
     points = _effective_points(question.points, default_points)
     choices = mc_choices(question, language, yes_no)
@@ -252,7 +276,9 @@ def build_item_xml(
         )
 
     body = ET.SubElement(root, _qti("itemBody"))
-    _add_image(body, rendered[f"{qid}-stem"], f"assets/{qid}-stem.png")
+    stem = rendered[f"{qid}-stem"]
+    _add_frame_image(body, frame, "header", stem.width)
+    _add_image(body, stem, f"assets/{qid}-stem.png")
     interaction = ET.SubElement(
         body,
         _qti("choiceInteraction"),
@@ -271,6 +297,7 @@ def build_item_xml(
             {"identifier": aid, "fixed": "false" if shuffle else "true"},
         )
         _add_image(choice, rendered[f"{qid}-answer-{answer_index:03d}"], f"assets/{qid}-answer-{answer_index:03d}.png")
+    _add_frame_image(body, frame, "footer", stem.width)
 
     if has_feedback:
         processing = ET.SubElement(root, _qti("responseProcessing"))
@@ -326,6 +353,7 @@ def build_written_item_xml(
     language: str,
     include_feedback: bool,
     expected_lines: int,
+    frame: Frame = NO_FRAME,
 ) -> ET.ElementTree:
     """Build one rich-text essay item containing an ordered written section.
 
@@ -386,9 +414,14 @@ def build_written_item_xml(
         )
 
     body = ET.SubElement(root, _qti("itemBody"))
-    for subquestion in section.subquestions:
-        part_key = f"{qid}-part-{subquestion.number:03d}"
-        _add_image(body, rendered[part_key], f"assets/{part_key}.png")
+    part_images = [
+        rendered[f"{qid}-part-{subquestion.number:03d}"]
+        for subquestion in section.subquestions
+    ]
+    width = part_images[0].width if part_images else TEXT_CSS_WIDTH
+    _add_frame_image(body, frame, "header", width)
+    for subquestion, image in zip(section.subquestions, part_images):
+        _add_image(body, image, f"assets/{qid}-part-{subquestion.number:03d}.png")
     ET.SubElement(
         body,
         _qti("extendedTextInteraction"),
@@ -398,6 +431,7 @@ def build_written_item_xml(
             "format": "xhtml",
         },
     )
+    _add_frame_image(body, frame, "footer", width)
 
     if has_feedback:
         processing = ET.SubElement(root, _qti("responseProcessing"))
@@ -434,6 +468,7 @@ def build_manifest(
     title: str = "LaTeX question bank",
     language: str = "en",
     yes_no: bool = False,
+    frame: Frame = NO_FRAME,
 ) -> ET.ElementTree:
     root = ET.Element(
         _imscp("manifest"),
@@ -466,6 +501,8 @@ def build_manifest(
             },
         )
         ET.SubElement(resource, _imscp("file"), {"href": item_path})
+        for name in frame.asset_names():
+            ET.SubElement(resource, _imscp("file"), {"href": f"items/assets/{name}"})
         ET.SubElement(resource, _imscp("file"), {"href": f"items/assets/{qid}-stem.png"})
         choice_count = len(question.answers) * (2 if yes_no else 1)
         for answer_index in range(1, choice_count + 1):
@@ -493,6 +530,8 @@ def build_manifest(
             },
         )
         ET.SubElement(resource, _imscp("file"), {"href": item_path})
+        for name in frame.asset_names():
+            ET.SubElement(resource, _imscp("file"), {"href": f"items/assets/{name}"})
         for subquestion in section.subquestions:
             ET.SubElement(
                 resource,

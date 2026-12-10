@@ -863,6 +863,124 @@ class LearnosityTests(unittest.TestCase):
 
 
 
+def _tiny_png(width, height):
+    """A valid one-colour RGB PNG of the given size."""
+    import zlib
+    raw = b"".join(b"\x00" + b"\x90\x1a\x1e" * width for _ in range(height))
+
+    def chunk(kind, data):
+        return (struct.pack(">I", len(data)) + kind + data
+                + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF))
+
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+def _jpeg_header(width, height):
+    """The start of a JPEG file: enough for the size to be read."""
+    app0 = b"\xff\xe0" + struct.pack(">H", 16) + b"JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00"
+    sof0 = b"\xff\xc0" + struct.pack(">HBHHB", 11, 8, height, width, 1) + b"\x01\x11\x00"
+    return b"\xff\xd8" + app0 + sof0 + b"\xff\xd9"
+
+
+class FrameTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        self.header = self.root / "banner.png"
+        self.header.write_bytes(_tiny_png(1200, 120))
+        self.footer = self.root / "logo.jpeg"
+        self.footer.write_bytes(_jpeg_header(800, 40))
+        self.frame = latex2quiz.Frame.load(self.header, self.footer)
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def test_reads_png_and_jpeg_sizes(self):
+        self.assertEqual((1200, 120, "image/png", ".png"),
+                         (self.frame.header.pixel_width, self.frame.header.pixel_height,
+                          self.frame.header.mime, self.frame.header.suffix))
+        self.assertEqual((800, 40, "image/jpeg", ".jpg"),
+                         (self.frame.footer.pixel_width, self.frame.footer.pixel_height,
+                          self.frame.footer.mime, self.frame.footer.suffix))
+        self.assertEqual((616, 62), self.frame.header.css_size(616))
+        self.assertEqual(["header.png", "footer.jpg"], self.frame.asset_names())
+
+    def test_rejects_other_formats(self):
+        other = self.root / "picture.gif"
+        other.write_bytes(b"GIF89a....")
+        with self.assertRaisesRegex(latex2quiz.ConversionError, "PNG or JPEG"):
+            latex2quiz.load_frame_image(other)
+
+    def test_html_puts_the_images_around_the_text(self):
+        html = self.frame.html_around("<p>stem</p>")
+        self.assertTrue(html.startswith('<p><img src="data:image/png;base64,'))
+        self.assertIn('</p><p>stem</p><p><img src="data:image/jpeg;base64,', html)
+        self.assertIn('alt="" width="616" height="31"', html)
+        self.assertEqual("<p>x</p>", latex2quiz.NO_FRAME.html_around("<p>x</p>"))
+
+    def test_qti_items_show_header_first_and_footer_last(self):
+        questions, _ = latex2quiz.parse_questions(SAMPLE)
+        sections = latex2quiz.parse_written_sections(SAMPLE)
+        rendered = {}
+        for request in latex2quiz._render_requests(questions, sections, True, "da"):
+            rendered[request.key] = latex2quiz.RenderedImage(
+                self.root / f"{request.key}.png", request.alt, 600, 20
+            )
+        ns = {"q": latex2quiz.QTI_NS}
+        trees = [
+            latex2quiz.build_item_xml(
+                questions[0], rendered, 4.0, "da", False, True, frame=self.frame
+            ),
+            latex2quiz.build_written_item_xml(
+                sections[0], rendered, 4.0, "da", True, 12, frame=self.frame
+            ),
+        ]
+        for tree in trees:
+            body = list(tree.getroot().find("q:itemBody", ns))
+            first = body[0].find("q:img", ns)
+            last = body[-1].find("q:img", ns)
+            self.assertEqual(
+                ("assets/header.png", "", "600", "60"),
+                (first.get("src"), first.get("alt"), first.get("width"), first.get("height")),
+            )
+            self.assertEqual(("assets/footer.jpg", "600", "30"),
+                             (last.get("src"), last.get("width"), last.get("height")))
+        manifest = latex2quiz.build_manifest(
+            "id", questions, sections, True, frame=self.frame
+        ).getroot()
+        imscp = manifest.tag[1:].split("}", 1)[0]
+        for resource in manifest.iter(f"{{{imscp}}}resource"):
+            hrefs = [element.get("href") for element in resource]
+            self.assertIn("items/assets/header.png", hrefs)
+            self.assertIn("items/assets/footer.jpg", hrefs)
+
+    def test_pdf_pages_open_with_the_header_and_end_with_the_footer(self):
+        questions, _ = latex2quiz.parse_questions(SAMPLE)
+        sections = latex2quiz.parse_written_sections(SAMPLE)
+        document = latex2quiz.pdf_document_source(
+            SAMPLE, "exam", questions, sections, False, frame=self.frame
+        )
+        self.assertIn(r"\usepackage{graphicx}", document)
+        header = r"\includegraphics[width=\linewidth]{latex2quiz-header.png}"
+        footer = r"\includegraphics[width=\linewidth]{latex2quiz-footer.jpg}"
+        self.assertEqual(3, document.count(header))
+        self.assertEqual(3, document.count(footer))
+        self.assertEqual(
+            {"header": "latex2quiz-header.png", "footer": "latex2quiz-footer.jpg"},
+            latex2quiz.frame_files(self.frame),
+        )
+        plain = latex2quiz.pdf_document_source(SAMPLE, "exam", questions, sections, False)
+        self.assertNotIn("latex2quiz-header", plain)
+
+    def test_missing_image_is_a_usage_error(self):
+        source = self.root / "exam.tex"
+        source.write_text(SAMPLE, encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            latex2quiz.main([str(source), "--header-image", str(self.root / "missing.png")])
+
+
 class PdfDocumentTests(unittest.TestCase):
     def _document(self, with_answers, language="da"):
         questions, _ = latex2quiz.parse_questions(SAMPLE)
@@ -945,6 +1063,38 @@ Pick a vowel.
                         capture_output=True, text=True, check=True,
                     ).stdout
                     self.assertRegex(info, r"Pages:\s+3\n", name)
+
+    def test_header_and_footer_images_in_package_and_pdf(self):
+        source = r"""
+\multiplechoicestart
+\spoergsmaal{Two plus two}
+What is $2+2$?
+\etsvar
+\mulighederstart
+\svar 3
+\svar 4 \korrekt
+\mulighederslut
+\multiplechoiceslut
+"""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            input_path = root / "exam.tex"
+            input_path.write_text(source, encoding="utf-8")
+            (root / "top.png").write_bytes(_tiny_png(300, 30))
+            (root / "bottom.png").write_bytes(_tiny_png(300, 15))
+            images = ["--header-image", str(root / "top.png"),
+                      "--footer-image", str(root / "bottom.png")]
+            self.assertEqual(0, latex2quiz.main(
+                [str(input_path), "--dpi", "72", "-o", str(root / "exam-qti.zip")] + images
+            ))
+            with zipfile.ZipFile(root / "exam-qti.zip") as archive:
+                names = archive.namelist()
+                self.assertIn("items/assets/header.png", names)
+                self.assertIn("items/assets/footer.png", names)
+            self.assertEqual(0, latex2quiz.main(
+                [str(input_path), "--format", "pdf", "-o", str(root / "out")] + images
+            ))
+            self.assertTrue((root / "out" / "exam-with-answers.pdf").read_bytes().startswith(b"%PDF"))
 
     def test_convert_minimal_exam(self):
         source = r"""

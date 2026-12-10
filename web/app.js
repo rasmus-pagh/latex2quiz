@@ -9,8 +9,8 @@ const PYODIDE_INDEX = 'https://cdn.jsdelivr.net/pyodide/v0.27.2/full/';
 const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 // Every module of latex2quiz_lib (tests/test_latex2quiz.py checks this list).
 const PYTHON_MODULES = [
-  '__init__', 'alttext', 'cli', 'htmltext', 'learnosity', 'model', 'package',
-  'pdf', 'qti', 'render', 'source',
+  '__init__', 'alttext', 'cli', 'frames', 'htmltext', 'learnosity', 'model',
+  'package', 'pdf', 'qti', 'render', 'source',
 ];
 const BUSYTEX = new URL('vendor/busytex/', location.href).href;
 // The small bundle holds only the TeX Live files the exams need (built by

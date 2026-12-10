@@ -47,6 +47,17 @@ from latex2quiz_lib.alttext import (
     latex_to_plain,
 )
 
+from latex2quiz_lib.frames import (
+    TEXT_CSS_WIDTH,
+    _JPEG_SIZE_MARKERS,
+    _png_size,
+    _jpeg_size,
+    FrameImage,
+    load_frame_image,
+    Frame,
+    NO_FRAME,
+)
+
 from latex2quiz_lib.render import (
     _render_document,
     _png_dimensions,
@@ -79,6 +90,7 @@ from latex2quiz_lib.qti import (
     mc_choices,
     heading_latex,
     _add_image,
+    _add_frame_image,
     build_item_xml,
     build_written_item_xml,
     build_manifest,
@@ -179,6 +191,7 @@ from latex2quiz_lib.pdf import (
     _latex_escape,
     _labels,
     pdf_output_paths,
+    frame_files,
     _mc_page,
     _written_page,
     pdf_document_source,
