@@ -1,7 +1,7 @@
 {
   "data": [
     {
-      "reference": "f6f3c14f-d5dc-4748-b146-012d458cd2f6",
+      "reference": "227548e6-5d59-46be-afd1-27e092b93b44",
       "title": "MergeSort og rekursion (4%)",
       "description": "",
       "stimulus": " ",
@@ -12,7 +12,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "d55e48ae-9b33-4158-83cc-4b399e97f447",
+            "reference": "c292c741-c8d9-4228-bf98-671891b2e1a9",
             "widget_type": "response"
           }
         ]
@@ -22,7 +22,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "d55e48ae-9b33-4158-83cc-4b399e97f447",
+          "reference": "c292c741-c8d9-4228-bf98-671891b2e1a9",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -82,7 +82,7 @@
       "labels": []
     },
     {
-      "reference": "777b15fc-93d5-4872-9b9f-d49caa9c2475",
+      "reference": "349a7174-eb6e-41e4-b32f-cb856e41aea8",
       "title": "Korteste-veje træ (4%)",
       "description": "",
       "stimulus": " ",
@@ -93,7 +93,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "2287235f-01d8-46f6-8b4d-a7ef885ddfed",
+            "reference": "caa3db93-cab1-442a-b949-973bde81a058",
             "widget_type": "response"
           }
         ]
@@ -103,7 +103,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "2287235f-01d8-46f6-8b4d-a7ef885ddfed",
+          "reference": "caa3db93-cab1-442a-b949-973bde81a058",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -163,7 +163,7 @@
       "labels": []
     },
     {
-      "reference": "c1bd70da-5d6c-4952-8a29-5b512a6b68f4",
+      "reference": "6d5688f2-b72b-4c14-933a-6939b2a9bf6b",
       "title": "Korteste veje (4%)",
       "description": "",
       "stimulus": " ",
@@ -174,7 +174,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "73819ada-0dbd-4bc7-accb-7563986ac8fc",
+            "reference": "3f4c7c3a-be77-49f0-9efa-ab0f26e762d5",
             "widget_type": "response"
           }
         ]
@@ -184,7 +184,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "73819ada-0dbd-4bc7-accb-7563986ac8fc",
+          "reference": "3f4c7c3a-be77-49f0-9efa-ab0f26e762d5",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -272,7 +272,7 @@
       "labels": []
     },
     {
-      "reference": "a55a5c2b-2b5d-4736-8abe-cbb4efaf0c82",
+      "reference": "09110d93-dbc3-4cf8-a89d-96c1a2935f11",
       "title": "Prim's algoritme (4%)",
       "description": "",
       "stimulus": " ",
@@ -283,7 +283,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "0ad19893-6133-499b-98e2-aebe19cb9451",
+            "reference": "1b306896-3159-4503-bbe3-1466f020d158",
             "widget_type": "response"
           }
         ]
@@ -293,7 +293,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "0ad19893-6133-499b-98e2-aebe19cb9451",
+          "reference": "1b306896-3159-4503-bbe3-1466f020d158",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -349,7 +349,7 @@
       "labels": []
     },
     {
-      "reference": "ebdcd8c4-cdd6-4b7a-98e0-9ceba480e90d",
+      "reference": "f09cad81-d281-49c7-9bba-ec3ac9ce87c7",
       "title": "Mindste udspændende træ (4%)",
       "description": "",
       "stimulus": " ",
@@ -360,7 +360,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "238b8fcd-61c2-4397-be97-9858f3decb5e",
+            "reference": "6cc3d175-9577-4316-b4b2-8371a03d3030",
             "widget_type": "response"
           }
         ]
@@ -370,7 +370,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "238b8fcd-61c2-4397-be97-9858f3decb5e",
+          "reference": "6cc3d175-9577-4316-b4b2-8371a03d3030",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -454,7 +454,7 @@
       "labels": []
     },
     {
-      "reference": "5842238a-9713-4a8b-a430-39a8e132d95b",
+      "reference": "20a6f5b7-b715-46e6-b550-55eb4c3d52dd",
       "title": "Snit og sikre kanter (4%)",
       "description": "",
       "stimulus": " ",
@@ -465,7 +465,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "63db0853-56a4-4c8f-af3b-d516eeb712b8",
+            "reference": "cd3f7c18-5409-453b-9093-3a83e674bd16",
             "widget_type": "response"
           }
         ]
@@ -475,7 +475,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "63db0853-56a4-4c8f-af3b-d516eeb712b8",
+          "reference": "cd3f7c18-5409-453b-9093-3a83e674bd16",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -541,7 +541,7 @@
       "labels": []
     },
     {
-      "reference": "8318f65f-21b5-469a-8ed5-1e9bd41c62e2",
+      "reference": "b238ce01-0511-4498-8ff3-eb70a7155975",
       "title": "Amortiseret analyse (4%)",
       "description": "",
       "stimulus": " ",
@@ -552,7 +552,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "72dcb354-d162-40b0-8472-737919e11b73",
+            "reference": "e71ea0c9-d125-49ff-95ff-ece5e0844d69",
             "widget_type": "response"
           }
         ]
@@ -562,7 +562,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "72dcb354-d162-40b0-8472-737919e11b73",
+          "reference": "e71ea0c9-d125-49ff-95ff-ece5e0844d69",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -623,7 +623,7 @@
       "labels": []
     },
     {
-      "reference": "3959ed1f-106f-41dc-8d1e-80f020df34c3",
+      "reference": "3f9b9bc3-eaa4-41ec-b7f5-6bc36c288ce5",
       "title": "Køretid (4%)",
       "description": "",
       "stimulus": " ",
@@ -634,7 +634,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "3897cbc7-6530-40ef-a797-8d81d280b94c",
+            "reference": "b4c94d8c-fddd-44a7-be3b-be42b9e921bf",
             "widget_type": "response"
           }
         ]
@@ -644,7 +644,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "3897cbc7-6530-40ef-a797-8d81d280b94c",
+          "reference": "b4c94d8c-fddd-44a7-be3b-be42b9e921bf",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -711,7 +711,7 @@
       "labels": []
     },
     {
-      "reference": "f641cb13-6e57-4236-b92a-8a878d2b3f78",
+      "reference": "0897f541-0053-4d5f-b037-4b246c077507",
       "title": "Rekursionsligninger (4%)",
       "description": "",
       "stimulus": " ",
@@ -722,7 +722,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "f32a76ba-e90a-4ffc-b790-7f233c6a4ea3",
+            "reference": "9c222a7c-38dc-4064-9f6d-b24b0a2ace6b",
             "widget_type": "response"
           }
         ]
@@ -732,7 +732,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "f32a76ba-e90a-4ffc-b790-7f233c6a4ea3",
+          "reference": "9c222a7c-38dc-4064-9f6d-b24b0a2ace6b",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -798,7 +798,7 @@
       "labels": []
     },
     {
-      "reference": "1b4e5f7f-6dfc-4766-942a-c00eb48a91a8",
+      "reference": "679c7ece-346f-44e9-a7dd-2db1f4140296",
       "title": "Del og hersk (4%)",
       "description": "",
       "stimulus": " ",
@@ -809,7 +809,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "022d51cd-7703-4a2e-b839-e0f190f0ff5e",
+            "reference": "021ed0f4-0651-48b5-8cf7-5d6e0ca8b1cd",
             "widget_type": "response"
           }
         ]
@@ -819,7 +819,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "022d51cd-7703-4a2e-b839-e0f190f0ff5e",
+          "reference": "021ed0f4-0651-48b5-8cf7-5d6e0ca8b1cd",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -875,7 +875,7 @@
       "labels": []
     },
     {
-      "reference": "d94b440b-5314-47cf-a6de-1b6b0e763c2c",
+      "reference": "b4fe9ff9-e2bf-4de1-ae19-3b0420267688",
       "title": "Fibonacci hobe (4%)",
       "description": "",
       "stimulus": " ",
@@ -886,7 +886,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "fa345ed8-3347-4703-979f-d6df10f11069",
+            "reference": "384fbbfb-3c57-4c9e-ab30-0a2fb4b809fe",
             "widget_type": "response"
           }
         ]
@@ -896,7 +896,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "fa345ed8-3347-4703-979f-d6df10f11069",
+          "reference": "384fbbfb-3c57-4c9e-ab30-0a2fb4b809fe",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -957,7 +957,7 @@
       "labels": []
     },
     {
-      "reference": "9921ab20-d6be-4459-b02e-a5a574e6fcba",
+      "reference": "e1b80cbd-7fab-462e-9d8d-a5ed08eb77d5",
       "title": "Binære søgetræer (4%)",
       "description": "",
       "stimulus": " ",
@@ -968,7 +968,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "2f9c4eb4-9046-48d7-8220-4fa4976ff650",
+            "reference": "c129243b-ece0-46a7-a2c2-069de29c4928",
             "widget_type": "response"
           }
         ]
@@ -978,7 +978,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "2f9c4eb4-9046-48d7-8220-4fa4976ff650",
+          "reference": "c129243b-ece0-46a7-a2c2-069de29c4928",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1043,7 +1043,7 @@
       "labels": []
     },
     {
-      "reference": "d1a77df2-a02a-42ed-9d7a-d43bf47f0ad3",
+      "reference": "865f2213-4b96-4e67-8d9b-54835edbd35c",
       "title": "Binære søgetræer (4%)",
       "description": "",
       "stimulus": " ",
@@ -1054,7 +1054,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "e329a0d1-f086-4728-b8c6-3c657b253407",
+            "reference": "6b202dcd-4568-4326-8522-f84f14f55309",
             "widget_type": "response"
           }
         ]
@@ -1064,7 +1064,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "e329a0d1-f086-4728-b8c6-3c657b253407",
+          "reference": "6b202dcd-4568-4326-8522-f84f14f55309",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1124,7 +1124,7 @@
       "labels": []
     },
     {
-      "reference": "c0d626c5-3f7f-4ecc-9a75-ec27a88f492a",
+      "reference": "31d948ce-5547-424b-9f08-28aa2a8524b8",
       "title": "Disjunkte mængder (4%)",
       "description": "",
       "stimulus": " ",
@@ -1135,7 +1135,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "9c4b2d92-e56d-4cc3-9ae4-201725c86e11",
+            "reference": "2dee3de6-ae06-4792-ad91-ac08e243c42f",
             "widget_type": "response"
           }
         ]
@@ -1145,7 +1145,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "9c4b2d92-e56d-4cc3-9ae4-201725c86e11",
+          "reference": "2dee3de6-ae06-4792-ad91-ac08e243c42f",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1211,7 +1211,7 @@
       "labels": []
     },
     {
-      "reference": "e3be4626-78c4-4cd9-b502-f87cb764f3ca",
+      "reference": "43e03ea3-5bc4-4052-bdc0-e7c0fb24e961",
       "title": "Invarianter (4%)",
       "description": "",
       "stimulus": " ",
@@ -1222,7 +1222,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "d2431363-6bdf-4e90-a99e-bfb693ead5fc",
+            "reference": "83185bc4-e0fb-4c00-a7ef-36e54ce2a0ee",
             "widget_type": "response"
           }
         ]
@@ -1232,7 +1232,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "d2431363-6bdf-4e90-a99e-bfb693ead5fc",
+          "reference": "83185bc4-e0fb-4c00-a7ef-36e54ce2a0ee",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1298,7 +1298,7 @@
       "labels": []
     },
     {
-      "reference": "775c455e-bae3-4cc1-a066-2a7422b9e342",
+      "reference": "bf6535a1-d7b2-46fe-81f1-d1a249f153a0",
       "title": "Valg af datastruktur (4%)",
       "description": "",
       "stimulus": " ",
@@ -1309,7 +1309,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "2929d7d3-a849-4d4a-8b0a-17a0e3b3904d",
+            "reference": "965a3a28-0658-404b-ba64-5bf71b5b36fd",
             "widget_type": "response"
           }
         ]
@@ -1319,7 +1319,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "2929d7d3-a849-4d4a-8b0a-17a0e3b3904d",
+          "reference": "965a3a28-0658-404b-ba64-5bf71b5b36fd",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1383,7 +1383,7 @@
       "labels": []
     },
     {
-      "reference": "5f2cf0f1-5258-4d28-9df4-e8f1e3d5bda4",
+      "reference": "423effb7-2222-447f-bf3d-0e7796122354",
       "title": "Korrekthedsargumenter (4%)",
       "description": "",
       "stimulus": " ",
@@ -1394,7 +1394,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "e6461015-bb04-4998-bd39-81f49828442c",
+            "reference": "7e53c2cb-166e-474b-88a9-611ccfdfd204",
             "widget_type": "response"
           }
         ]
@@ -1404,7 +1404,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "e6461015-bb04-4998-bd39-81f49828442c",
+          "reference": "7e53c2cb-166e-474b-88a9-611ccfdfd204",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1461,7 +1461,7 @@
       "labels": []
     },
     {
-      "reference": "041964b7-332c-4495-9785-12bf3e5f46c6",
+      "reference": "c8165942-23a0-4790-9773-dce5bb5a59fa",
       "title": "Dynamisk programmering (4%)",
       "description": "",
       "stimulus": " ",
@@ -1472,7 +1472,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "94a74576-a4c3-4ac9-a92f-264106ce30cb",
+            "reference": "4850487c-063e-458c-9440-affcf1639bd8",
             "widget_type": "response"
           }
         ]
@@ -1482,7 +1482,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "94a74576-a4c3-4ac9-a92f-264106ce30cb",
+          "reference": "4850487c-063e-458c-9440-affcf1639bd8",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1538,7 +1538,7 @@
       "labels": []
     },
     {
-      "reference": "40ed55a5-27db-441d-a207-23c92283478c",
+      "reference": "87b86393-efb2-4601-8a87-d7086852dc9b",
       "title": "Længste fælles delsekvens (4%)",
       "description": "",
       "stimulus": " ",
@@ -1549,7 +1549,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "fae2e898-fc6f-49d7-93a0-8b2bf923c320",
+            "reference": "16d9978b-9dc3-4c2e-adeb-5a46779b61b9",
             "widget_type": "response"
           }
         ]
@@ -1559,7 +1559,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "fae2e898-fc6f-49d7-93a0-8b2bf923c320",
+          "reference": "16d9978b-9dc3-4c2e-adeb-5a46779b61b9",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1582,7 +1582,7 @@
       "labels": []
     },
     {
-      "reference": "1eb10536-3f46-42f1-ba45-9febb39d6d54",
+      "reference": "e0e19675-047c-415a-800b-59c056a8edcb",
       "title": "Dynamisk programmering (10%)",
       "description": "",
       "stimulus": " ",
@@ -1593,15 +1593,15 @@
       "definition": {
         "widgets": [
           {
-            "reference": "443550a4-ddd9-4d00-9cc9-533ccf80f482",
+            "reference": "b4774a23-e1c0-4bed-bba0-1b7a9d556db8",
             "widget_type": "response"
           },
           {
-            "reference": "f7c40744-800b-47c4-bc34-145c58979d4c",
+            "reference": "51b650e4-25a5-4fa3-9792-c0c539775d6d",
             "widget_type": "response"
           },
           {
-            "reference": "06ec2402-b4c0-4a2c-9f83-a59851292a1c",
+            "reference": "95d3614d-30d9-4615-9fe9-3e5679e6c432",
             "widget_type": "response"
           }
         ]
@@ -1611,7 +1611,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "443550a4-ddd9-4d00-9cc9-533ccf80f482",
+          "reference": "b4774a23-e1c0-4bed-bba0-1b7a9d556db8",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1631,7 +1631,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "f7c40744-800b-47c4-bc34-145c58979d4c",
+          "reference": "51b650e4-25a5-4fa3-9792-c0c539775d6d",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1651,7 +1651,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "06ec2402-b4c0-4a2c-9f83-a59851292a1c",
+          "reference": "95d3614d-30d9-4615-9fe9-3e5679e6c432",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1674,7 +1674,7 @@
       "labels": []
     },
     {
-      "reference": "4ac1acff-d0c6-412a-af6b-0e054ca7cef9",
+      "reference": "a13e621d-ac00-4271-be0f-631a52cc832a",
       "title": "Induktionsbeviser (6%)",
       "description": "",
       "stimulus": " ",
@@ -1685,7 +1685,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "ba7728fe-52fb-4e08-adc7-e8567596b29d",
+            "reference": "0a62b995-e136-4e51-8608-013a83f28288",
             "widget_type": "response"
           }
         ]
@@ -1695,7 +1695,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "ba7728fe-52fb-4e08-adc7-e8567596b29d",
+          "reference": "0a62b995-e136-4e51-8608-013a83f28288",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1718,7 +1718,7 @@
       "labels": []
     },
     {
-      "reference": "62c02383-9460-4553-b46c-00f0e3bd9f70",
+      "reference": "01cd3cc4-f36d-4592-9723-3c5e9de7e7b8",
       "title": "Grådige algoritmer (8%)",
       "description": "",
       "stimulus": " ",
@@ -1729,11 +1729,11 @@
       "definition": {
         "widgets": [
           {
-            "reference": "1b052786-d957-4f0e-a090-f04eba75bd52",
+            "reference": "cb6fb985-8299-4e10-880e-2c770de99ba0",
             "widget_type": "response"
           },
           {
-            "reference": "42102ef3-c86e-482b-8462-8ca8f2595346",
+            "reference": "a55b333f-1e19-4574-8e3f-9055e2574674",
             "widget_type": "response"
           }
         ]
@@ -1743,7 +1743,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "1b052786-d957-4f0e-a090-f04eba75bd52",
+          "reference": "cb6fb985-8299-4e10-880e-2c770de99ba0",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1763,7 +1763,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "42102ef3-c86e-482b-8462-8ca8f2595346",
+          "reference": "a55b333f-1e19-4574-8e3f-9055e2574674",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1788,7 +1788,7 @@
   ],
   "metadata": {
     "author_version": "4.8.1",
-    "date_created": 1795772572,
+    "date_created": 1797504799,
     "created_by": "latex2quiz",
     "content": "item"
   }

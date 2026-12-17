@@ -1,7 +1,7 @@
 {
   "data": [
     {
-      "reference": "31a4c0bd-00d7-4713-ae11-02742a1188b2",
+      "reference": "0e602cc2-d902-4ebb-bac6-5aacd61258ba",
       "title": "MergeSort and comparisons (4%)",
       "description": "",
       "stimulus": " ",
@@ -12,7 +12,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "bf6b8baa-f587-4b3e-b302-bfa513931b2b",
+            "reference": "c74d318e-023a-442d-b25f-a15e63d27bf8",
             "widget_type": "response"
           }
         ]
@@ -22,7 +22,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "bf6b8baa-f587-4b3e-b302-bfa513931b2b",
+          "reference": "c74d318e-023a-442d-b25f-a15e63d27bf8",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -82,7 +82,7 @@
       "labels": []
     },
     {
-      "reference": "a4e9690f-e966-452a-a508-d49b9f5df987",
+      "reference": "a4430cf0-4c9f-4306-9a6e-6e6d142dbd4a",
       "title": "Asymptotic bounds (4%)",
       "description": "",
       "stimulus": " ",
@@ -93,7 +93,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "2763a461-0a39-4bdc-b468-de138074609a",
+            "reference": "a1a73b08-8e89-4f5d-a868-7070c1cb4bdd",
             "widget_type": "response"
           }
         ]
@@ -103,7 +103,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "2763a461-0a39-4bdc-b468-de138074609a",
+          "reference": "a1a73b08-8e89-4f5d-a868-7070c1cb4bdd",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -165,7 +165,7 @@
       "labels": []
     },
     {
-      "reference": "bf81988d-4975-489b-8f72-a1ed5a3a0a1f",
+      "reference": "747e2604-2ffb-46c7-aa03-a17c640e5bb2",
       "title": "Solving recurrences (4%)",
       "description": "",
       "stimulus": " ",
@@ -176,7 +176,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "36844a2f-9130-4013-99c7-b8aec8b06cb2",
+            "reference": "a431bd19-8c5e-4afa-9217-271674527685",
             "widget_type": "response"
           }
         ]
@@ -186,7 +186,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "36844a2f-9130-4013-99c7-b8aec8b06cb2",
+          "reference": "a431bd19-8c5e-4afa-9217-271674527685",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -252,7 +252,7 @@
       "labels": []
     },
     {
-      "reference": "4911bfc2-cfd0-4387-8431-c967737b3d6d",
+      "reference": "0877e606-ba66-4b68-a69b-b3f7f03f4f41",
       "title": "Setting up a recurrence (4%)",
       "description": "",
       "stimulus": " ",
@@ -263,7 +263,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "8606a395-a78b-40a6-91ea-855fef67769d",
+            "reference": "ca92b0b2-b2f6-4ef7-8ec2-573688e8a216",
             "widget_type": "response"
           }
         ]
@@ -273,7 +273,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "8606a395-a78b-40a6-91ea-855fef67769d",
+          "reference": "ca92b0b2-b2f6-4ef7-8ec2-573688e8a216",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -337,7 +337,7 @@
       "labels": []
     },
     {
-      "reference": "c8c513ad-d803-48fc-9a9b-acc56084b0e4",
+      "reference": "d44672cf-2c20-4d2a-b435-5b7e3ece0a5b",
       "title": "Running time analysis (4%)",
       "description": "",
       "stimulus": " ",
@@ -348,7 +348,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "c1b74e0e-8e54-45ee-9e67-b069350994e7",
+            "reference": "7a99dd4e-1711-481f-9992-a38bdf979804",
             "widget_type": "response"
           }
         ]
@@ -358,7 +358,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "c1b74e0e-8e54-45ee-9e67-b069350994e7",
+          "reference": "7a99dd4e-1711-481f-9992-a38bdf979804",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -422,7 +422,7 @@
       "labels": []
     },
     {
-      "reference": "5cadc509-4890-4ed9-bfda-f0379ad0e50b",
+      "reference": "ac88991d-41a2-4daf-b203-11236b7611b7",
       "title": "Dynamic tables (4%)",
       "description": "",
       "stimulus": " ",
@@ -433,7 +433,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "22d4b19f-d772-4bde-9201-ea7d3ad39c0a",
+            "reference": "f659ffc0-669b-43b2-87c5-e8bd3a4cce34",
             "widget_type": "response"
           }
         ]
@@ -443,7 +443,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "22d4b19f-d772-4bde-9201-ea7d3ad39c0a",
+          "reference": "f659ffc0-669b-43b2-87c5-e8bd3a4cce34",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -508,7 +508,7 @@
       "labels": []
     },
     {
-      "reference": "a12742fe-dd24-4088-82b6-d1f79704f8ea",
+      "reference": "733b4f22-fe98-446b-96de-1eb0ec6739b3",
       "title": "Fibonacci heaps (4%)",
       "description": "",
       "stimulus": " ",
@@ -519,7 +519,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "99a74c8f-9c2e-43d6-933f-69dc2307c237",
+            "reference": "40bd026a-712d-4b6c-b6a0-4f5ba4296574",
             "widget_type": "response"
           }
         ]
@@ -529,7 +529,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "99a74c8f-9c2e-43d6-933f-69dc2307c237",
+          "reference": "40bd026a-712d-4b6c-b6a0-4f5ba4296574",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -590,7 +590,7 @@
       "labels": []
     },
     {
-      "reference": "8e279062-c599-40c4-9f3e-c57bc575f397",
+      "reference": "93391d7d-6268-40d0-9b0a-90050ca62f36",
       "title": "Red-black invariants (4%)",
       "description": "",
       "stimulus": " ",
@@ -601,7 +601,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "8f6deb08-f517-429a-bd7f-bb1a9c92c7d4",
+            "reference": "f805512d-910c-4a92-97db-928451ef72b3",
             "widget_type": "response"
           }
         ]
@@ -611,7 +611,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "8f6deb08-f517-429a-bd7f-bb1a9c92c7d4",
+          "reference": "f805512d-910c-4a92-97db-928451ef72b3",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -688,7 +688,7 @@
       "labels": []
     },
     {
-      "reference": "e9a62378-4cd9-4586-9b9d-00db6901ac69",
+      "reference": "068ae466-6645-4766-9d5a-c3b625aa7c37",
       "title": "Complete the algorithm (4%)",
       "description": "",
       "stimulus": " ",
@@ -699,7 +699,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "204cdf54-e714-447c-8927-650b0f5af065",
+            "reference": "992a6c95-e23d-42e1-9109-7ade087f1eec",
             "widget_type": "response"
           }
         ]
@@ -709,7 +709,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "204cdf54-e714-447c-8927-650b0f5af065",
+          "reference": "992a6c95-e23d-42e1-9109-7ade087f1eec",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -765,7 +765,7 @@
       "labels": []
     },
     {
-      "reference": "50471e50-1c3a-441c-907d-1599de7a645c",
+      "reference": "5bb946fb-dc6d-4dcb-b2f5-0070ba862568",
       "title": "Minimum spanning tree (4%)",
       "description": "",
       "stimulus": " ",
@@ -776,7 +776,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "5056f8d7-a506-4e68-bfd3-131a360fb81f",
+            "reference": "841167d0-5e48-4c3a-9226-1332d32fc9ee",
             "widget_type": "response"
           }
         ]
@@ -786,7 +786,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "5056f8d7-a506-4e68-bfd3-131a360fb81f",
+          "reference": "841167d0-5e48-4c3a-9226-1332d32fc9ee",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -870,7 +870,7 @@
       "labels": []
     },
     {
-      "reference": "6641a57b-d77a-4b0a-a79e-46dc779ad6fa",
+      "reference": "3532570e-f87a-4b20-9312-7034a44f99b1",
       "title": "Shortest paths (4%)",
       "description": "",
       "stimulus": " ",
@@ -881,7 +881,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "9037df16-7556-4e80-8d25-3c1cce802db2",
+            "reference": "8c6e9f0f-39a1-4307-a552-e4eb47a1c3a0",
             "widget_type": "response"
           }
         ]
@@ -891,7 +891,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "9037df16-7556-4e80-8d25-3c1cce802db2",
+          "reference": "8c6e9f0f-39a1-4307-a552-e4eb47a1c3a0",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -955,7 +955,7 @@
       "labels": []
     },
     {
-      "reference": "0e85a9fe-b727-4db4-8993-4ed6007e9400",
+      "reference": "9fc634bd-2fb9-44be-9cda-e48305869a39",
       "title": "Activity selection (4%)",
       "description": "",
       "stimulus": " ",
@@ -966,7 +966,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "48eb59b3-4090-478a-a1af-743a41e7dc8c",
+            "reference": "7edd2e49-a9d9-4325-8313-960506155389",
             "widget_type": "response"
           }
         ]
@@ -976,7 +976,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "48eb59b3-4090-478a-a1af-743a41e7dc8c",
+          "reference": "7edd2e49-a9d9-4325-8313-960506155389",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1032,7 +1032,7 @@
       "labels": []
     },
     {
-      "reference": "30d23319-944a-4b61-b2af-a9e8677c3c06",
+      "reference": "cef9d5f8-961a-4aff-86e5-e735c7fcf691",
       "title": "Longest common subsequence (4%)",
       "description": "",
       "stimulus": " ",
@@ -1043,7 +1043,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "cb0e3e9a-e565-4c32-80ad-3a3b07c525ea",
+            "reference": "eaf290ec-36d3-4e94-a526-bfff571c910a",
             "widget_type": "response"
           }
         ]
@@ -1053,7 +1053,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "cb0e3e9a-e565-4c32-80ad-3a3b07c525ea",
+          "reference": "eaf290ec-36d3-4e94-a526-bfff571c910a",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1109,7 +1109,7 @@
       "labels": []
     },
     {
-      "reference": "816ca093-3020-47f1-b3b6-1f247337e1c1",
+      "reference": "ed2bb695-0d5c-47cf-85d8-b5459d74cb4b",
       "title": "Parallel algorithms (4%)",
       "description": "",
       "stimulus": " ",
@@ -1120,7 +1120,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "c19b9c58-71c7-4551-9e9c-4f12440805f5",
+            "reference": "77fb5e9f-651f-4366-bd86-484e5a58a527",
             "widget_type": "response"
           }
         ]
@@ -1130,7 +1130,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "c19b9c58-71c7-4551-9e9c-4f12440805f5",
+          "reference": "77fb5e9f-651f-4366-bd86-484e5a58a527",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1191,7 +1191,7 @@
       "labels": []
     },
     {
-      "reference": "59000cfd-ef56-4935-98c2-afb23a3183f0",
+      "reference": "22defac1-033b-4215-b7ca-1f573406ff1f",
       "title": "Minimum spanning trees (4%)",
       "description": "",
       "stimulus": " ",
@@ -1202,7 +1202,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "4b43db8a-6d0a-403f-ba82-031709c1fa97",
+            "reference": "9a867dc0-8a51-4aea-b47d-e10b2e370d6e",
             "widget_type": "response"
           }
         ]
@@ -1212,7 +1212,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "4b43db8a-6d0a-403f-ba82-031709c1fa97",
+          "reference": "9a867dc0-8a51-4aea-b47d-e10b2e370d6e",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1274,7 +1274,7 @@
       "labels": []
     },
     {
-      "reference": "5dce7511-2fee-4cc7-aaa7-ba2d24fd8689",
+      "reference": "d6247e3a-f0c7-40c8-be29-d80e7d860f82",
       "title": "Balancing search trees (4%)",
       "description": "",
       "stimulus": " ",
@@ -1285,7 +1285,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "bb4bbc1a-ecb6-45db-a2a9-1c42244050ca",
+            "reference": "de4f0f2b-a894-4313-9c77-39c73295930b",
             "widget_type": "response"
           }
         ]
@@ -1295,7 +1295,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "bb4bbc1a-ecb6-45db-a2a9-1c42244050ca",
+          "reference": "de4f0f2b-a894-4313-9c77-39c73295930b",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1351,7 +1351,7 @@
       "labels": []
     },
     {
-      "reference": "91c3c0f2-66ed-491c-96e7-f0bb423507b7",
+      "reference": "0856250e-de6c-4ad6-afc6-957be9ebcb6a",
       "title": "Graham's Scan (4%)",
       "description": "",
       "stimulus": " ",
@@ -1362,7 +1362,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "29ce655d-153f-44f9-b331-965beef8d968",
+            "reference": "f6cb136d-e3a9-4a94-b85b-631fb4723aad",
             "widget_type": "response"
           }
         ]
@@ -1372,7 +1372,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "29ce655d-153f-44f9-b331-965beef8d968",
+          "reference": "f6cb136d-e3a9-4a94-b85b-631fb4723aad",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1436,7 +1436,7 @@
       "labels": []
     },
     {
-      "reference": "ecd8b699-0d26-40d1-88ee-b238db915f45",
+      "reference": "b6f0eaa2-1b75-462f-b725-67d03b2a0b5b",
       "title": "Perfect matching (4%)",
       "description": "",
       "stimulus": " ",
@@ -1447,7 +1447,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "7bd8913c-1d40-4ddb-a180-10881fd641c2",
+            "reference": "39225b18-0033-4df0-a007-30606e1e497e",
             "widget_type": "response"
           }
         ]
@@ -1457,7 +1457,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "7bd8913c-1d40-4ddb-a180-10881fd641c2",
+          "reference": "39225b18-0033-4df0-a007-30606e1e497e",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1517,7 +1517,7 @@
       "labels": []
     },
     {
-      "reference": "c27fc432-4d20-43a3-b0bf-4a807a7e50e2",
+      "reference": "48a892e8-1ee7-47d8-ac75-59e26b0969e1",
       "title": "Insertion into a red-black search tree (4%)",
       "description": "",
       "stimulus": " ",
@@ -1528,7 +1528,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "8df1e18f-f9d2-45e1-b21d-ae09e3022f29",
+            "reference": "aef1de0a-a054-4d0c-9c08-f95ab3ddfbad",
             "widget_type": "response"
           }
         ]
@@ -1538,7 +1538,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "8df1e18f-f9d2-45e1-b21d-ae09e3022f29",
+          "reference": "aef1de0a-a054-4d0c-9c08-f95ab3ddfbad",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1561,7 +1561,7 @@
       "labels": []
     },
     {
-      "reference": "fb844ab9-ef78-4b4a-b9da-e0d0ce188320",
+      "reference": "1b77d333-37e9-4bfe-a706-0e49b9b6362e",
       "title": "Interval covering (12%)",
       "description": "",
       "stimulus": " ",
@@ -1572,15 +1572,15 @@
       "definition": {
         "widgets": [
           {
-            "reference": "b1340b2a-b2d7-4a53-92eb-f7cdaea2cd27",
+            "reference": "cc0489c0-43e6-4ebc-890b-d256e8b113cb",
             "widget_type": "response"
           },
           {
-            "reference": "c87424ce-2550-44f4-8984-b961d46303ff",
+            "reference": "1689a50f-70fd-4a64-870f-ce810a55d8b5",
             "widget_type": "response"
           },
           {
-            "reference": "b5bf9e58-da01-4055-b113-987a1e330c14",
+            "reference": "7c8fe9eb-9e8a-4d22-bfbf-53459b64a86b",
             "widget_type": "response"
           }
         ]
@@ -1590,7 +1590,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "b1340b2a-b2d7-4a53-92eb-f7cdaea2cd27",
+          "reference": "cc0489c0-43e6-4ebc-890b-d256e8b113cb",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1610,7 +1610,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "c87424ce-2550-44f4-8984-b961d46303ff",
+          "reference": "1689a50f-70fd-4a64-870f-ce810a55d8b5",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1630,7 +1630,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "b5bf9e58-da01-4055-b113-987a1e330c14",
+          "reference": "7c8fe9eb-9e8a-4d22-bfbf-53459b64a86b",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1653,7 +1653,7 @@
       "labels": []
     },
     {
-      "reference": "4c8da4b9-46a3-4290-84a0-7498d8e81a91",
+      "reference": "bfe90e87-ef6e-48e7-88ce-f73986cab5e9",
       "title": "Increasing polygonal chain (12%)",
       "description": "",
       "stimulus": " ",
@@ -1664,15 +1664,15 @@
       "definition": {
         "widgets": [
           {
-            "reference": "0c391b1b-40d9-4705-a484-9d0ab63151ef",
+            "reference": "47270705-1d13-463c-94f6-abf0dccfa80e",
             "widget_type": "response"
           },
           {
-            "reference": "ebab941c-89da-45a6-85ee-a78e1423cc13",
+            "reference": "73a2fc40-8dfe-46cf-afcc-b3861232e1ad",
             "widget_type": "response"
           },
           {
-            "reference": "df4d3e17-2d7e-47c5-ad97-d7690305f0d2",
+            "reference": "4da8e0f4-9448-421a-ab12-140884b39fcd",
             "widget_type": "response"
           }
         ]
@@ -1682,7 +1682,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "0c391b1b-40d9-4705-a484-9d0ab63151ef",
+          "reference": "47270705-1d13-463c-94f6-abf0dccfa80e",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1702,7 +1702,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "ebab941c-89da-45a6-85ee-a78e1423cc13",
+          "reference": "73a2fc40-8dfe-46cf-afcc-b3861232e1ad",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1722,7 +1722,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "df4d3e17-2d7e-47c5-ad97-d7690305f0d2",
+          "reference": "4da8e0f4-9448-421a-ab12-140884b39fcd",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1747,7 +1747,7 @@
   ],
   "metadata": {
     "author_version": "4.8.1",
-    "date_created": 1795772635,
+    "date_created": 1797504845,
     "created_by": "latex2quiz",
     "content": "item"
   }

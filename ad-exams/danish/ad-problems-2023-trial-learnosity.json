@@ -1,7 +1,7 @@
 {
   "data": [
     {
-      "reference": "ab8528f1-5040-4f1f-aaec-1abf1415af38",
+      "reference": "7bac965c-14b2-4c00-b6f8-6e0cedc713c3",
       "title": "MergeSort og sammenligninger (4%)",
       "description": "",
       "stimulus": " ",
@@ -12,7 +12,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "4faf62bb-5edd-46c5-83c6-3fa72d3a0b8c",
+            "reference": "efbb5344-587e-48e1-922b-668c13161c83",
             "widget_type": "response"
           }
         ]
@@ -22,7 +22,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "4faf62bb-5edd-46c5-83c6-3fa72d3a0b8c",
+          "reference": "efbb5344-587e-48e1-922b-668c13161c83",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -82,7 +82,7 @@
       "labels": []
     },
     {
-      "reference": "ffe1c484-1133-4ce7-8b98-1f90589f8307",
+      "reference": "4f7f620c-dc02-469a-a0fb-e7bc83ccb35f",
       "title": "MergeSort (4%)",
       "description": "",
       "stimulus": " ",
@@ -93,7 +93,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "24d39a9c-ecbf-497a-b9d1-9416de76cc90",
+            "reference": "f692e955-579b-4de2-b44a-0478cc0e5bb7",
             "widget_type": "response"
           }
         ]
@@ -103,7 +103,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "24d39a9c-ecbf-497a-b9d1-9416de76cc90",
+          "reference": "f692e955-579b-4de2-b44a-0478cc0e5bb7",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -163,7 +163,7 @@
       "labels": []
     },
     {
-      "reference": "09ef8493-0ec1-4648-8668-5ec7ba3d8f41",
+      "reference": "ac9daca0-b657-4269-96c1-f8639a5056eb",
       "title": "Korteste-veje træ (4%)",
       "description": "",
       "stimulus": " ",
@@ -174,7 +174,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "1b19ebbc-893f-4760-9090-5aa069eed48a",
+            "reference": "1dd230d1-a1ed-4e7b-b4b2-e53fa80a4f19",
             "widget_type": "response"
           }
         ]
@@ -184,7 +184,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "1b19ebbc-893f-4760-9090-5aa069eed48a",
+          "reference": "1dd230d1-a1ed-4e7b-b4b2-e53fa80a4f19",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -245,7 +245,7 @@
       "labels": []
     },
     {
-      "reference": "db4d63a4-e63b-4ff2-bec1-ad26a06c1b5b",
+      "reference": "dc478558-19d2-42ef-af4d-d41d734b2fa1",
       "title": "Korteste veje (4%)",
       "description": "",
       "stimulus": " ",
@@ -256,7 +256,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "887bb0d5-0538-469d-b281-5ff45a174264",
+            "reference": "750b1720-269f-475f-86d3-e0c3a7b64fa3",
             "widget_type": "response"
           }
         ]
@@ -266,7 +266,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "887bb0d5-0538-469d-b281-5ff45a174264",
+          "reference": "750b1720-269f-475f-86d3-e0c3a7b64fa3",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -354,7 +354,7 @@
       "labels": []
     },
     {
-      "reference": "758f838d-709c-4a8b-8103-bae3560b6675",
+      "reference": "df59d1c0-fd28-4c6f-92ff-1a131884a425",
       "title": "Mindste udspændende træ (4%)",
       "description": "",
       "stimulus": " ",
@@ -365,7 +365,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "9b8ccc88-f485-4955-b62e-a5c129869eae",
+            "reference": "b71bc89a-711e-4471-aa13-36985f5e01f7",
             "widget_type": "response"
           }
         ]
@@ -375,7 +375,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "9b8ccc88-f485-4955-b62e-a5c129869eae",
+          "reference": "b71bc89a-711e-4471-aa13-36985f5e01f7",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -459,7 +459,7 @@
       "labels": []
     },
     {
-      "reference": "c1d98b81-1d5c-4cf3-a402-2937d3544d57",
+      "reference": "fb2259f5-787e-430d-afe5-a650a2a0bfa9",
       "title": "Rød-sorte søgetræer (4%)",
       "description": "",
       "stimulus": " ",
@@ -470,7 +470,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "36172dca-f4e7-43f4-a49d-832c9e7c0a3e",
+            "reference": "c6f117b0-196c-40a1-b81f-2e7c750a8d17",
             "widget_type": "response"
           }
         ]
@@ -480,7 +480,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "36172dca-f4e7-43f4-a49d-832c9e7c0a3e",
+          "reference": "c6f117b0-196c-40a1-b81f-2e7c750a8d17",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -540,7 +540,7 @@
       "labels": []
     },
     {
-      "reference": "dbf2f9a6-8735-49b8-82b9-ada078219044",
+      "reference": "386c7d17-d26e-477f-8cb3-db610e21a8e2",
       "title": "Køretid for rød-sorte søgetræer (4%)",
       "description": "",
       "stimulus": " ",
@@ -551,7 +551,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "33b91b83-5350-4ba8-962b-f7508cc02808",
+            "reference": "8f78553c-4cfa-47fb-b883-211b7b787c40",
             "widget_type": "response"
           }
         ]
@@ -561,7 +561,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "33b91b83-5350-4ba8-962b-f7508cc02808",
+          "reference": "8f78553c-4cfa-47fb-b883-211b7b787c40",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -627,7 +627,7 @@
       "labels": []
     },
     {
-      "reference": "ae6cc994-9418-4d55-b7dc-744f6d3cb15d",
+      "reference": "e80b6eab-75db-450b-9d0f-935ad61ed3fc",
       "title": "Amortiseret analyse (4%)",
       "description": "",
       "stimulus": " ",
@@ -638,7 +638,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "9e25d728-c737-421c-82a8-26d59232e39b",
+            "reference": "3d30ec74-e70b-4083-84fe-dac2eb1fb3b0",
             "widget_type": "response"
           }
         ]
@@ -648,7 +648,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "9e25d728-c737-421c-82a8-26d59232e39b",
+          "reference": "3d30ec74-e70b-4083-84fe-dac2eb1fb3b0",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -714,7 +714,7 @@
       "labels": []
     },
     {
-      "reference": "4886990c-f655-4ffb-8d85-be34b8b867a9",
+      "reference": "a53d5480-41f5-4ef3-a131-4872925b1cc3",
       "title": "Del og hersk (4%)",
       "description": "",
       "stimulus": " ",
@@ -725,7 +725,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "5bac1f7b-8c2b-4b64-8c8d-6a4dad869b67",
+            "reference": "04f822fa-21e4-4c6d-ac02-c240759fbe84",
             "widget_type": "response"
           }
         ]
@@ -735,7 +735,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "5bac1f7b-8c2b-4b64-8c8d-6a4dad869b67",
+          "reference": "04f822fa-21e4-4c6d-ac02-c240759fbe84",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -801,7 +801,7 @@
       "labels": []
     },
     {
-      "reference": "6ad6779e-0194-44f7-85a2-09d42db21aae",
+      "reference": "d30eabe4-2521-4d12-8f48-754f34a3bb49",
       "title": "Huffman tree (4%)",
       "description": "",
       "stimulus": " ",
@@ -812,7 +812,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "72f81ccb-c8f8-4877-aaa8-315f62637e11",
+            "reference": "144323dd-c712-485a-b5d6-04f5469bb7fd",
             "widget_type": "response"
           }
         ]
@@ -822,7 +822,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "72f81ccb-c8f8-4877-aaa8-315f62637e11",
+          "reference": "144323dd-c712-485a-b5d6-04f5469bb7fd",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -845,7 +845,7 @@
       "labels": []
     },
     {
-      "reference": "04baaac8-2953-4a5a-b5d0-d6e16c2b6906",
+      "reference": "345e92de-9224-41f9-bafd-f84e56f5ced1",
       "title": "Dynamisk programmering (10%)",
       "description": "",
       "stimulus": " ",
@@ -856,11 +856,11 @@
       "definition": {
         "widgets": [
           {
-            "reference": "aae5d872-b65f-4aab-a084-b7c4e029db2a",
+            "reference": "411eb60f-2e93-4dc8-b077-c26f38a8fe63",
             "widget_type": "response"
           },
           {
-            "reference": "fc4b0c66-1391-4754-bcf8-6f4f3208f4c4",
+            "reference": "8ee9629c-1185-4274-a9a5-45a9a8fbd1a0",
             "widget_type": "response"
           }
         ]
@@ -870,7 +870,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "aae5d872-b65f-4aab-a084-b7c4e029db2a",
+          "reference": "411eb60f-2e93-4dc8-b077-c26f38a8fe63",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -890,7 +890,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "fc4b0c66-1391-4754-bcf8-6f4f3208f4c4",
+          "reference": "8ee9629c-1185-4274-a9a5-45a9a8fbd1a0",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -913,7 +913,7 @@
       "labels": []
     },
     {
-      "reference": "9c5c4c14-8870-4d6e-b6d4-a7237125258b",
+      "reference": "b62c667f-0814-40d1-9492-dbd8c79a4f14",
       "title": "Induktionsbeviser (6%)",
       "description": "",
       "stimulus": " ",
@@ -924,7 +924,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "276cbfe7-63f1-44dc-9fe3-f6ee8e2034a2",
+            "reference": "44abf2c5-37c1-4d1a-a68b-36f3e9f5313c",
             "widget_type": "response"
           }
         ]
@@ -934,7 +934,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "276cbfe7-63f1-44dc-9fe3-f6ee8e2034a2",
+          "reference": "44abf2c5-37c1-4d1a-a68b-36f3e9f5313c",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -957,7 +957,7 @@
       "labels": []
     },
     {
-      "reference": "33b4e027-6e34-4ef4-ba50-6c8b66abfd3d",
+      "reference": "ca943bca-ecd3-4850-a4ae-b4c01ff00cf1",
       "title": "Korrekthed og køretid (10%)",
       "description": "",
       "stimulus": " ",
@@ -968,15 +968,15 @@
       "definition": {
         "widgets": [
           {
-            "reference": "329461df-01d5-4b85-a990-e10802ceba0f",
+            "reference": "e5b8d52e-9ad4-4b2b-b342-80a042218242",
             "widget_type": "response"
           },
           {
-            "reference": "4b19d2d9-8810-4f43-99bd-d71d4b123750",
+            "reference": "c48f1054-f71f-404e-bdee-4174771c87ff",
             "widget_type": "response"
           },
           {
-            "reference": "6c054f47-4dfc-4143-b48d-225c1e8528f3",
+            "reference": "7f14a11b-4818-4620-b04b-449aaa17caba",
             "widget_type": "response"
           }
         ]
@@ -986,7 +986,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "329461df-01d5-4b85-a990-e10802ceba0f",
+          "reference": "e5b8d52e-9ad4-4b2b-b342-80a042218242",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1006,7 +1006,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "4b19d2d9-8810-4f43-99bd-d71d4b123750",
+          "reference": "c48f1054-f71f-404e-bdee-4174771c87ff",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1026,7 +1026,7 @@
         {
           "type": "longtextV2",
           "widget_type": "response",
-          "reference": "6c054f47-4dfc-4143-b48d-225c1e8528f3",
+          "reference": "7f14a11b-4818-4620-b04b-449aaa17caba",
           "data": {
             "type": "longtextV2",
             "is_math": true,
@@ -1051,7 +1051,7 @@
   ],
   "metadata": {
     "author_version": "4.8.1",
-    "date_created": 1795772561,
+    "date_created": 1797504795,
     "created_by": "latex2quiz",
     "content": "item"
   }

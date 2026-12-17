@@ -1,7 +1,7 @@
 {
   "data": [
     {
-      "reference": "e112d0d3-bcc4-414b-8d67-e10054438c69",
+      "reference": "ff33c0a0-8c1b-418a-a490-d9939576276c",
       "title": "Arrays (4%)",
       "description": "",
       "stimulus": " ",
@@ -12,7 +12,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "446c798a-3b43-4124-afc5-2023a7842110",
+            "reference": "6057ac39-9669-4d2d-9eab-7c9d5d4e6cc9",
             "widget_type": "response"
           }
         ]
@@ -22,7 +22,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "446c798a-3b43-4124-afc5-2023a7842110",
+          "reference": "6057ac39-9669-4d2d-9eab-7c9d5d4e6cc9",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -86,7 +86,7 @@
       "labels": []
     },
     {
-      "reference": "46de4666-2034-4ff7-a8b2-810f0d595ba6",
+      "reference": "f73536fc-9cde-4746-a82d-7e10cf0481e4",
       "title": "Peaks in an array (4%)",
       "description": "",
       "stimulus": " ",
@@ -97,7 +97,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "15499fc7-548c-4b8b-8967-51064fe56a2b",
+            "reference": "81d10b56-86f8-401b-802a-a4db5132ae76",
             "widget_type": "response"
           }
         ]
@@ -107,7 +107,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "15499fc7-548c-4b8b-8967-51064fe56a2b",
+          "reference": "81d10b56-86f8-401b-802a-a4db5132ae76",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -169,7 +169,7 @@
       "labels": []
     },
     {
-      "reference": "7e1881a2-084a-45d9-8b66-c303b5d12936",
+      "reference": "9ecb93a4-9f1d-469a-9d7d-19647427256c",
       "title": "Types of graphs (4%)",
       "description": "",
       "stimulus": " ",
@@ -180,7 +180,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "2700d3e2-fe9d-41d5-909b-ae8a499731cd",
+            "reference": "78151768-eb6a-4717-8794-04a080d7784d",
             "widget_type": "response"
           }
         ]
@@ -190,7 +190,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "2700d3e2-fe9d-41d5-909b-ae8a499731cd",
+          "reference": "78151768-eb6a-4717-8794-04a080d7784d",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -256,7 +256,7 @@
       "labels": []
     },
     {
-      "reference": "34e209b0-dbc2-46b1-b51c-65dac5910f37",
+      "reference": "c4b5f9fd-6b8a-41a4-a73d-20bd7e1d6ed8",
       "title": "Data structures from the syllabus (4%)",
       "description": "",
       "stimulus": " ",
@@ -267,7 +267,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "69f65314-5cab-453b-9417-885a327a0a67",
+            "reference": "729b84b4-7dc4-470f-86c5-b618bf93438d",
             "widget_type": "response"
           }
         ]
@@ -277,7 +277,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "69f65314-5cab-453b-9417-885a327a0a67",
+          "reference": "729b84b4-7dc4-470f-86c5-b618bf93438d",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -338,7 +338,7 @@
       "labels": []
     },
     {
-      "reference": "a0bf33ce-0631-4da6-86b9-b532cad7971f",
+      "reference": "fe3f9f3d-5dc0-492d-804f-cab99bb65b7b",
       "title": "Sorting algorithms from the syllabus (4%)",
       "description": "",
       "stimulus": " ",
@@ -349,7 +349,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "8c373170-8944-48f3-b0cc-c83aa4b87420",
+            "reference": "a059c2e5-8372-448b-9952-c36a7acc5774",
             "widget_type": "response"
           }
         ]
@@ -359,7 +359,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "8c373170-8944-48f3-b0cc-c83aa4b87420",
+          "reference": "a059c2e5-8372-448b-9952-c36a7acc5774",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -420,7 +420,7 @@
       "labels": []
     },
     {
-      "reference": "960c56db-38d9-4570-a7fe-8518eb77b18c",
+      "reference": "1c2c71f4-078f-4d14-85eb-2e695f8a5aa2",
       "title": "Antisymmetric relation (4%)",
       "description": "",
       "stimulus": " ",
@@ -431,7 +431,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "70bc90cb-6ada-46dc-a9d8-5b87cc2983ee",
+            "reference": "43d81579-3715-4a28-b188-bf90c6324cb6",
             "widget_type": "response"
           }
         ]
@@ -441,7 +441,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "70bc90cb-6ada-46dc-a9d8-5b87cc2983ee",
+          "reference": "43d81579-3715-4a28-b188-bf90c6324cb6",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -497,7 +497,7 @@
       "labels": []
     },
     {
-      "reference": "f49fd227-e439-4f5d-8916-5beacb972f3b",
+      "reference": "384ff246-4ca3-484a-bc95-7be46b7d80d5",
       "title": "Number of subsets (4%)",
       "description": "",
       "stimulus": " ",
@@ -508,7 +508,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "0d057461-0954-4671-a426-27cf75a38767",
+            "reference": "52070988-bb36-4a3d-8a0b-f0841b9a5c57",
             "widget_type": "response"
           }
         ]
@@ -518,7 +518,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "0d057461-0954-4671-a426-27cf75a38767",
+          "reference": "52070988-bb36-4a3d-8a0b-f0841b9a5c57",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -578,7 +578,7 @@
       "labels": []
     },
     {
-      "reference": "66f74bb8-5142-4f2d-8dc4-7709bd54a03d",
+      "reference": "f6db8560-ac71-4c02-9619-4949bff0d28e",
       "title": "Number of orderings (4%)",
       "description": "",
       "stimulus": " ",
@@ -589,7 +589,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "75184286-718d-4087-a9f0-d45235661052",
+            "reference": "93c32ce5-1e5c-41ce-b280-4d4e193d7cd3",
             "widget_type": "response"
           }
         ]
@@ -599,7 +599,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "75184286-718d-4087-a9f0-d45235661052",
+          "reference": "93c32ce5-1e5c-41ce-b280-4d4e193d7cd3",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -663,7 +663,7 @@
       "labels": []
     },
     {
-      "reference": "627c77b1-5358-45cb-81e9-f0e418d13838",
+      "reference": "a0aee2b8-4ce5-4ed2-be29-9515a4cb9952",
       "title": "Matrix computation (4%)",
       "description": "",
       "stimulus": " ",
@@ -674,7 +674,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "196bda88-1b5a-4175-a0d6-afc09377408f",
+            "reference": "7368d65c-5abf-4bd4-9d07-37c25014c5d3",
             "widget_type": "response"
           }
         ]
@@ -684,7 +684,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "196bda88-1b5a-4175-a0d6-afc09377408f",
+          "reference": "7368d65c-5abf-4bd4-9d07-37c25014c5d3",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -740,7 +740,7 @@
       "labels": []
     },
     {
-      "reference": "e54ffdf9-cd00-4839-8d57-44286f23a04e",
+      "reference": "6df41308-5256-4521-bac3-7700b02fcd0a",
       "title": "Pseudocode (4%)",
       "description": "",
       "stimulus": " ",
@@ -751,7 +751,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "8bd5f12d-5063-4d9f-ad23-c9ec6e7684c4",
+            "reference": "f93ec1af-7c2b-4b00-ae94-08b57051a5a4",
             "widget_type": "response"
           }
         ]
@@ -761,7 +761,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "8bd5f12d-5063-4d9f-ad23-c9ec6e7684c4",
+          "reference": "f93ec1af-7c2b-4b00-ae94-08b57051a5a4",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -821,7 +821,7 @@
       "labels": []
     },
     {
-      "reference": "fe317c63-35da-41ce-a04f-a5e26d0bdf0e",
+      "reference": "590a287e-9115-4f4e-b870-3854054033be",
       "title": "Markov's Inequality (4%)",
       "description": "",
       "stimulus": " ",
@@ -832,7 +832,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "31823e16-3b40-411c-9f7f-ddb28b40f82d",
+            "reference": "41d5b7f5-be08-40dc-8de0-bc07a4d76b68",
             "widget_type": "response"
           }
         ]
@@ -842,7 +842,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "31823e16-3b40-411c-9f7f-ddb28b40f82d",
+          "reference": "41d5b7f5-be08-40dc-8de0-bc07a4d76b68",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -898,7 +898,7 @@
       "labels": []
     },
     {
-      "reference": "08c92d82-f95c-428e-ac5f-52cff04779cf",
+      "reference": "ed78053b-0f19-4798-84df-e196aa97d8a7",
       "title": "Representing a binary search tree in an array (4%)",
       "description": "",
       "stimulus": " ",
@@ -909,7 +909,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "898114fd-e732-4eb7-bc08-82ecafd1d3ed",
+            "reference": "a4b22406-774d-45e5-a1ab-3331baabc66c",
             "widget_type": "response"
           }
         ]
@@ -919,7 +919,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "898114fd-e732-4eb7-bc08-82ecafd1d3ed",
+          "reference": "a4b22406-774d-45e5-a1ab-3331baabc66c",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -979,7 +979,7 @@
       "labels": []
     },
     {
-      "reference": "38772ec1-4991-4fa4-9207-bbd632a2a830",
+      "reference": "11d1be04-819c-4205-9eb4-dece057215af",
       "title": "Pseudocode 2 (4%)",
       "description": "",
       "stimulus": " ",
@@ -990,7 +990,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "c0802956-377f-4169-a532-9b9e3543a94e",
+            "reference": "818f7c4a-8690-46b0-b6ac-b029422b01ad",
             "widget_type": "response"
           }
         ]
@@ -1000,7 +1000,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "c0802956-377f-4169-a532-9b9e3543a94e",
+          "reference": "818f7c4a-8690-46b0-b6ac-b029422b01ad",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1060,7 +1060,7 @@
       "labels": []
     },
     {
-      "reference": "6d6dab7c-f8bd-45af-8674-3ffd43665556",
+      "reference": "ef8fdcb7-3289-4f26-ae79-b658bc343edf",
       "title": "Breadth-first search (4%)",
       "description": "",
       "stimulus": " ",
@@ -1071,7 +1071,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "95d2d89f-b1e3-4f1c-b90a-b5c914d19124",
+            "reference": "32eced41-9840-414f-95ca-06859a4187f6",
             "widget_type": "response"
           }
         ]
@@ -1081,7 +1081,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "95d2d89f-b1e3-4f1c-b90a-b5c914d19124",
+          "reference": "32eced41-9840-414f-95ca-06859a4187f6",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1145,7 +1145,7 @@
       "labels": []
     },
     {
-      "reference": "16bd7275-8698-4ac5-ab99-2edfbbfa3673",
+      "reference": "78ba256b-b6b9-4188-8dac-0737b3e183db",
       "title": "Master Theorem (4%)",
       "description": "",
       "stimulus": " ",
@@ -1156,7 +1156,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "468f0911-49f3-4fad-9593-abfb16eea4dd",
+            "reference": "2b88bfdf-5a20-48ab-9bce-38240fd382ac",
             "widget_type": "response"
           }
         ]
@@ -1166,7 +1166,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "468f0911-49f3-4fad-9593-abfb16eea4dd",
+          "reference": "2b88bfdf-5a20-48ab-9bce-38240fd382ac",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1226,7 +1226,7 @@
       "labels": []
     },
     {
-      "reference": "cc4b1a3f-8df7-490d-8839-756a27743dbd",
+      "reference": "c435c203-9077-496e-a348-65cec7e64b5d",
       "title": "Insertion Sort (4%)",
       "description": "",
       "stimulus": " ",
@@ -1237,7 +1237,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "53f76772-8480-48c2-8d20-2620e7c9408d",
+            "reference": "d9434cdf-a1ea-42d6-a1f7-b8a5ee53280e",
             "widget_type": "response"
           }
         ]
@@ -1247,7 +1247,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "53f76772-8480-48c2-8d20-2620e7c9408d",
+          "reference": "d9434cdf-a1ea-42d6-a1f7-b8a5ee53280e",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1307,7 +1307,7 @@
       "labels": []
     },
     {
-      "reference": "b0a29697-d310-4ed5-a13f-6ff3af453364",
+      "reference": "ad3d6281-e556-4ea5-9046-ca42d57dc20d",
       "title": "Max-Heap (4%)",
       "description": "",
       "stimulus": " ",
@@ -1318,7 +1318,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "0d8308db-3f3a-4b76-82c4-3d4e1ab48ead",
+            "reference": "953a5a72-e877-4e18-8096-35ea289567fc",
             "widget_type": "response"
           }
         ]
@@ -1328,7 +1328,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "0d8308db-3f3a-4b76-82c4-3d4e1ab48ead",
+          "reference": "953a5a72-e877-4e18-8096-35ea289567fc",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1388,7 +1388,7 @@
       "labels": []
     },
     {
-      "reference": "ba71b08d-374b-40dc-88ef-684ad83f615f",
+      "reference": "a07bdd2f-67f9-4a42-bb47-097af62ac341",
       "title": "Expected Value (4%)",
       "description": "",
       "stimulus": " ",
@@ -1399,7 +1399,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "edf7aaf9-0c0e-468b-b219-2848178f09e2",
+            "reference": "dc90b06c-2cac-4612-90e5-6dfbe9516428",
             "widget_type": "response"
           }
         ]
@@ -1409,7 +1409,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "edf7aaf9-0c0e-468b-b219-2848178f09e2",
+          "reference": "dc90b06c-2cac-4612-90e5-6dfbe9516428",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1469,7 +1469,7 @@
       "labels": []
     },
     {
-      "reference": "5dfec2d8-e876-46fe-8bdb-cae181c53e9a",
+      "reference": "60790449-802f-4afc-b8fa-540dce28568b",
       "title": "Heaps (4%)",
       "description": "",
       "stimulus": " ",
@@ -1480,7 +1480,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "2b768bfc-a731-49fc-a6ec-910be006db39",
+            "reference": "16e007a4-9093-4b47-98c3-32c6115f4a30",
             "widget_type": "response"
           }
         ]
@@ -1490,7 +1490,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "2b768bfc-a731-49fc-a6ec-910be006db39",
+          "reference": "16e007a4-9093-4b47-98c3-32c6115f4a30",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1558,7 +1558,7 @@
       "labels": []
     },
     {
-      "reference": "1fa0460f-c856-44b8-aa8c-4d363a40733d",
+      "reference": "e2586d8a-6dc3-4605-a0d3-d4d00d6b8bdd",
       "title": "Disjoint sets (4%)",
       "description": "",
       "stimulus": " ",
@@ -1569,7 +1569,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "54ebda3a-69c2-4c0e-8746-5d91be217899",
+            "reference": "8077e267-911b-4d7d-a890-02708c715308",
             "widget_type": "response"
           }
         ]
@@ -1579,7 +1579,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "54ebda3a-69c2-4c0e-8746-5d91be217899",
+          "reference": "8077e267-911b-4d7d-a890-02708c715308",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1635,7 +1635,7 @@
       "labels": []
     },
     {
-      "reference": "5c571b17-05c3-4daf-a912-564fde7b7769",
+      "reference": "d4e6e2de-1170-4ae3-914e-927e48bb0429",
       "title": "Relations (4%)",
       "description": "",
       "stimulus": " ",
@@ -1646,7 +1646,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "4b15a3b2-b205-41c4-a27a-9fe9b92e5c5a",
+            "reference": "1b07591c-0a5a-4fdc-bbd3-2d6059bc5e58",
             "widget_type": "response"
           }
         ]
@@ -1656,7 +1656,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "4b15a3b2-b205-41c4-a27a-9fe9b92e5c5a",
+          "reference": "1b07591c-0a5a-4fdc-bbd3-2d6059bc5e58",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1713,7 +1713,7 @@
       "labels": []
     },
     {
-      "reference": "0b5fa5fb-90c2-40d2-95d1-f9f1f88cfddf",
+      "reference": "ef09b85b-43f9-4a80-b615-fbfdc1cb148e",
       "title": "Combinatorics (4%)",
       "description": "",
       "stimulus": " ",
@@ -1724,7 +1724,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "18c160f6-c912-4882-bc34-07997d568aa3",
+            "reference": "3769b466-f562-47a8-9443-b8a31b83cbef",
             "widget_type": "response"
           }
         ]
@@ -1734,7 +1734,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "18c160f6-c912-4882-bc34-07997d568aa3",
+          "reference": "3769b466-f562-47a8-9443-b8a31b83cbef",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1798,7 +1798,7 @@
       "labels": []
     },
     {
-      "reference": "65b9334b-8723-4411-bbb4-4dcaab296d75",
+      "reference": "931ef6f7-7a26-4397-a15d-256943e12c9d",
       "title": "Dijkstra's algorithm (4%)",
       "description": "",
       "stimulus": " ",
@@ -1809,7 +1809,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "0a491bd8-9473-4ab9-ae04-dd4457eb08b3",
+            "reference": "863b3fca-c488-4328-b9a0-82ff28f60f1b",
             "widget_type": "response"
           }
         ]
@@ -1819,7 +1819,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "0a491bd8-9473-4ab9-ae04-dd4457eb08b3",
+          "reference": "863b3fca-c488-4328-b9a0-82ff28f60f1b",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1883,7 +1883,7 @@
       "labels": []
     },
     {
-      "reference": "046bde38-90e3-49c5-b954-475e5b25e64c",
+      "reference": "7112da27-b057-4917-ae61-8d32256fc634",
       "title": "Strongly connected components (4%)",
       "description": "",
       "stimulus": " ",
@@ -1894,7 +1894,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "fb3fcaae-f5e1-484f-a7eb-6bdc339bed2a",
+            "reference": "a5456100-2c46-489c-9aaa-7a8e357a5d9b",
             "widget_type": "response"
           }
         ]
@@ -1904,7 +1904,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "fb3fcaae-f5e1-484f-a7eb-6bdc339bed2a",
+          "reference": "a5456100-2c46-489c-9aaa-7a8e357a5d9b",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -1964,7 +1964,7 @@
       "labels": []
     },
     {
-      "reference": "071e398e-795b-4004-87db-2e4f5691d102",
+      "reference": "aa109121-e0f5-43ba-8bf1-c08d89725cc4",
       "title": "Kruskal's algorithm (4%)",
       "description": "",
       "stimulus": " ",
@@ -1975,7 +1975,7 @@
       "definition": {
         "widgets": [
           {
-            "reference": "b5bc1a5d-fdcb-4470-a7c6-1d0b6e08d90d",
+            "reference": "b005b8f3-1f93-4539-bb51-0e25ab13182f",
             "widget_type": "response"
           }
         ]
@@ -1985,7 +1985,7 @@
         {
           "type": "mcq",
           "widget_type": "response",
-          "reference": "b5bc1a5d-fdcb-4470-a7c6-1d0b6e08d90d",
+          "reference": "b005b8f3-1f93-4539-bb51-0e25ab13182f",
           "data": {
             "minScore": 0,
             "multiple_responses": true,
@@ -2047,7 +2047,7 @@
   ],
   "metadata": {
     "author_version": "4.8.1",
-    "date_created": 1795772647,
+    "date_created": 1797504856,
     "created_by": "latex2quiz",
     "content": "item"
   }
