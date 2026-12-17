@@ -75,7 +75,13 @@
   .option-content { flex: 0 1 auto; min-width: 0; }
   .options.numbered { display: flex; flex-wrap: wrap; gap: 4px 12px; }
   .options.numbered label { padding: 4px 6px; font-weight: 600; }
-  .options-hint { margin: 8px 0 2px; font-size: 0.875rem; color: #44443f; }
+  .options.numbered { align-items: center; }
+  .options:not(.numbered) .help-row { padding: 2px 0 0 2px; }
+  .help {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.4em; height: 1.4em; border-radius: 50%; border: 1px solid #8a8a82;
+    color: #44443f; font-size: 0.85rem; font-weight: 700; cursor: help;
+  }
   .options .mark { color: #2d6a3e; font-weight: 700; }
   .graded .options label { cursor: default; }
   .graded .options li.correct { border-left-color: #2d6a3e; background: #eaf4ec; }
@@ -104,7 +110,7 @@
       <button id="start-example" type="button">Start</button>
     </div>
     <label class="field" for="upload">Or a QTI package</label>
-    <input id="upload" type="file" accept=".zip">
+    <input id="upload" type="file">
     <p class="hint">A QTI 2.1 <code>.zip</code>, such as the Canvas export of the <a href="./">converter</a> or <code>latex2quiz.py</code>. Written problems are left out.</p>
     <p id="load-status" class="hint" role="status"></p>
   </section>
@@ -123,7 +129,6 @@
       <button id="next" type="button" class="secondary">Next</button>
     </div>
     <div id="problem"></div>
-    <p class="hint">A problem with no option ticked counts as not answered and scores 0.</p>
     <div class="actions">
       <button id="submit" type="button">Submit for grading</button>
       <button id="restart" type="button" class="secondary" hidden>Take the test again</button>

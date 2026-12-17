@@ -34,6 +34,59 @@ const EXAMPLES = [
 const COURSES = { ad: 'Algorithms and Data Structures (AD)', dma: 'Discrete Mathematics and Algorithms (DMA)' };
 const STORAGE_PREFIX = 'latex2quiz-test:';
 
+// The texts of a test, in the language of its package (Danish or English).
+const TEXTS = {
+  en: {
+    info: (problems, points) => `${problems} multiple-choice problems, ${points} points.`,
+    skipped: count => ` Written problems are left out (${count}).`,
+    position: (index, count) => `Problem ${index} of ${count}`,
+    previous: 'Previous',
+    next: 'Next',
+    submit: 'Submit for grading',
+    restart: 'Take the test again',
+    total: (score, max, percent) => `${score} of ${max} points (${percent} %)`,
+    score: (score, max) => `Score: ${score} of ${max} points`,
+    notAnswered: ' (not answered)',
+    option: number => `Option ${number}`,
+    correctOption: 'correct option',
+    help: 'Tick the options you consider correct.',
+    helpYesNo: 'Tick the options you consider correct, numbered as in the problem. ' +
+      'An option you leave unticked counts as answered "no".',
+    helpUnanswered: 'A problem with no option ticked counts as not answered and scores 0.',
+    confirmUnanswered: (count, total) => `${count} of ${total} problems are not answered. Submit anyway?`,
+    confirmSubmit: 'Submit your answers for grading?',
+    confirmRestart: 'Clear your answers and take the test again?',
+  },
+  da: {
+    info: (problems, points) => `${problems} multiple choice-opgaver, ${points} point.`,
+    skipped: count => ` De skriftlige opgaver er udeladt (${count}).`,
+    position: (index, count) => `Opgave ${index} af ${count}`,
+    previous: 'Forrige',
+    next: 'Næste',
+    submit: 'Aflever til bedømmelse',
+    restart: 'Tag testen igen',
+    total: (score, max, percent) => `${score} af ${max} point (${percent} %)`,
+    score: (score, max) => `Point: ${score} af ${max}`,
+    notAnswered: ' (ikke besvaret)',
+    option: number => `Svarmulighed ${number}`,
+    correctOption: 'korrekt svarmulighed',
+    help: 'Sæt kryds ved de svarmuligheder, du mener er korrekte.',
+    helpYesNo: 'Sæt kryds ved de svarmuligheder, du mener er korrekte, nummereret som i opgaven. ' +
+      'En svarmulighed uden kryds tæller som svaret "nej".',
+    helpUnanswered: 'En opgave uden kryds tæller som ikke besvaret og giver 0 point.',
+    confirmUnanswered: (count, total) => `${count} af ${total} opgaver er ikke besvaret. Vil du aflevere alligevel?`,
+    confirmSubmit: 'Vil du aflevere dine svar til bedømmelse?',
+    confirmRestart: 'Vil du slette dine svar og tage testen igen?',
+  },
+};
+
+// The language of a package: that of its first item, if Danish.
+function languageOf(items) {
+  return /^da\b/i.test(items[0].lang) ? 'da' : 'en';
+}
+
+let T = TEXTS.en;
+
 const $ = id => document.getElementById(id);
 
 // ---------------------------------------------------------------- examples
@@ -181,6 +234,7 @@ function parseItem(xml, path, context) {
   const item = {
     id: root.getAttribute('identifier') || path,
     title: root.getAttribute('title') || path,
+    lang: root.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'lang') || root.getAttribute('xml:lang') || '',
     choices,
     mapping,
     correct,
@@ -292,9 +346,16 @@ function start(loaded) {
   test = loaded;
   state = loadState();
   if (state.current >= test.items.length) state.current = 0;
+  const language = languageOf(test.items);
+  T = TEXTS[language];
+  $('test').lang = language;
   $('test-title').textContent = test.title;
-  const skipped = test.skipped ? ` Written problems are left out (${test.skipped}).` : '';
-  $('test-info').textContent = `${test.items.length} multiple-choice problems, ${format(totalMax())} points.${skipped}`;
+  $('test-info').textContent = T.info(test.items.length, format(totalMax())) +
+    (test.skipped ? T.skipped(test.skipped) : '');
+  $('previous').textContent = T.previous;
+  $('next').textContent = T.next;
+  $('submit').textContent = T.submit;
+  $('restart').textContent = T.restart;
   $('test').hidden = false;
   render();
   $('test').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -341,7 +402,7 @@ function renderResults() {
   const scores = test.items.map(item => QuizCore.scoreItem(item, checkedFor(item)));
   const total = scores.reduce((a, b) => a + b, 0);
   const max = totalMax();
-  $('total').textContent = `${format(total)} of ${format(max)} points (${max ? Math.round(100 * total / max) : 0} %)`;
+  $('total').textContent = T.total(format(total), format(max), max ? Math.round(100 * total / max) : 0);
   const body = $('score-rows');
   body.replaceChildren();
   test.items.forEach((item, index) => {
@@ -365,7 +426,7 @@ function renderProblem() {
   const { yesNo, options } = QuizCore.itemOptions(item);
   const checked = checkedFor(item);
   const correct = QuizCore.correctOptions(item);
-  $('position').textContent = `Problem ${state.current + 1} of ${test.items.length}`;
+  $('position').textContent = T.position(state.current + 1, test.items.length);
   $('previous').disabled = state.current === 0;
   $('next').disabled = state.current === test.items.length - 1;
 
@@ -394,7 +455,7 @@ function renderProblem() {
       const text = document.createElement('span');
       text.textContent = option.number;
       label.append(text);
-      label.title = `Option ${option.number}`;
+      label.title = T.option(option.number);
     } else {
       const content = document.createElement('div');
       content.className = 'option-content';
@@ -407,29 +468,34 @@ function renderProblem() {
       const mark = document.createElement('span');
       mark.className = 'mark';
       mark.textContent = correct[index] ? '✓' : '';
-      mark.setAttribute('aria-label', correct[index] ? 'correct option' : '');
+      mark.setAttribute('aria-label', correct[index] ? T.correctOption : '');
       label.append(mark);
     }
     row.append(label);
     list.append(row);
   });
   const container = document.createElement('div');
-  if (yesNo) {
-    const hint = document.createElement('p');
-    hint.className = 'options-hint';
-    hint.textContent = 'Tick the options you consider correct, numbered as in the problem. ' +
-      'An option you leave unticked counts as answered "no".';
-    container.append(hint);
-  }
   container.append(list);
+  const text = (yesNo ? T.helpYesNo : T.help) + ' ' + T.helpUnanswered;
+  const help = document.createElement('span');
+  help.className = 'help';
+  help.textContent = '?';
+  help.title = text;
+  help.tabIndex = 0;
+  help.setAttribute('role', 'img');
+  help.setAttribute('aria-label', text);
+  const helpRow = document.createElement('li');
+  helpRow.className = 'help-row';
+  helpRow.append(help);
+  list.append(helpRow);
   (choiceSlot || sheet).append(container);
 
   if (state.submitted) {
     const result = document.createElement('div');
     result.className = 'item-result';
     const score = QuizCore.scoreItem(item, checked);
-    result.textContent = `Score: ${format(score)} of ${format(item.maxScore)} points` +
-      (answered(item) ? '' : ' (not answered)');
+    result.textContent = T.score(format(score), format(item.maxScore)) +
+      (answered(item) ? '' : T.notAnswered);
     sheet.append(result);
     const feedback = item.feedback();
     if (feedback.childNodes.length) {
@@ -483,8 +549,8 @@ async function openFile() {
 function submit() {
   const unanswered = test.items.filter(item => !answered(item)).length;
   const question = unanswered
-    ? `${unanswered} of ${test.items.length} problems are not answered. Submit anyway?`
-    : 'Submit your answers for grading?';
+    ? T.confirmUnanswered(unanswered, test.items.length)
+    : T.confirmSubmit;
   if (!confirm(question)) return;
   state.submitted = true;
   state.current = 0;
@@ -494,7 +560,7 @@ function submit() {
 }
 
 function restart() {
-  if (!confirm('Clear your answers and take the test again?')) return;
+  if (!confirm(T.confirmRestart)) return;
   state = freshState();
   saveState();
   render();

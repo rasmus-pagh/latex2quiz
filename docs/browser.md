@@ -51,7 +51,9 @@ one as "no". A problem with nothing ticked counts as not answered and
 scores 0. Grading uses the package's own score mapping and bounds (QTI's
 `mapResponse`), so the scores are those Canvas gives for the same choices.
 After submitting, the page shows the score per problem and in total, the
-correct options and the explanations. Answers are kept in the browser's
+correct options and the explanations. The texts of a test are in Danish
+for a Danish package (`xml:lang` of its items) and in English otherwise; a
+"?" next to the options explains how they are graded. Answers are kept in the browser's
 local storage, so a reload does not lose them; nothing is sent anywhere.
 
 The page loads [fflate](https://github.com/101arrowz/fflate) from a CDN
