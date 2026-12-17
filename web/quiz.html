@@ -94,10 +94,14 @@
   td { padding: 3px 4px; border-top: 1px solid var(--border); }
   td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  h3 { font-size: 0.95rem; margin: 14px 0 4px; }
+  #scoring { margin: 0; }
+  .back { margin: 0 0 12px; }
 </style>
 </head>
 <body>
 <main>
+ <div id="landing">
   <h1>latex2quiz test</h1>
   <p class="lede">Take the multiple-choice problems of an exam and have them graded with the exam's own scoring. Prototype. <a href="./">Converter</a></p>
   <p class="privacy"><strong>Everything happens in your browser.</strong> A file you select is read only by this page, and your answers are kept only in this browser.</p>
@@ -115,7 +119,20 @@
     <p id="load-status" class="hint" role="status"></p>
   </section>
 
-  <section id="test" hidden>
+  <section id="intro" hidden>
+    <h2 id="intro-title"></h2>
+    <p id="intro-info" class="hint"></p>
+    <h3 id="scoring-title"></h3>
+    <p id="scoring"></p>
+    <div class="actions">
+      <button id="start-quiz" type="button">Start quiz</button>
+    </div>
+  </section>
+ </div>
+
+ <div id="quiz" hidden>
+  <p class="back"><a id="back" href="#">← Back to start</a></p>
+  <section id="test">
     <h2 id="test-title"></h2>
     <p id="test-info" class="hint"></p>
     <div id="results" hidden>
@@ -134,6 +151,7 @@
       <button id="restart" type="button" class="secondary" hidden>Take the test again</button>
     </div>
   </section>
+ </div>
   <footer>
     <a href="https://github.com/rasmus-pagh/latex2quiz">latex2quiz</a> · © 2026 Rasmus Pagh ·
     <a href="https://github.com/rasmus-pagh/latex2quiz/blob/main/LICENSE">MIT License</a> ·

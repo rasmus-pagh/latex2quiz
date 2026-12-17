@@ -44,7 +44,9 @@ Python or TeX, so a test opens in a second or so; a link of the form
 `quiz.html#example=ad-exams/danish/ad-problems-2025-june-qti.zip` opens
 an example directly.
 
-Each problem shows a checkbox per option. For a package in the default
+After a test is chosen, the start page explains its scoring (including the
+negative points for ticking a wrong option) and **Start quiz** opens the
+first problem; a link on every problem leads back. Each problem shows a checkbox per option. For a package in the default
 yes/no form, the options are listed, numbered, in the problem text and the
 checkboxes are numbered: a ticked option counts as "yes" and an unticked
 one as "no". A problem with nothing ticked counts as not answered and

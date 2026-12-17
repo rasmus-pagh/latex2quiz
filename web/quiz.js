@@ -56,6 +56,23 @@ const TEXTS = {
     confirmUnanswered: (count, total) => `${count} of ${total} problems are not answered. Submit anyway?`,
     confirmSubmit: 'Submit your answers for grading?',
     confirmRestart: 'Clear your answers and take the test again?',
+    startQuiz: 'Start quiz',
+    continueQuiz: 'Continue quiz',
+    seeResults: 'See results',
+    back: '← Back to start',
+    scoringTitle: 'Scoring',
+    scoringYesNo: 'Each problem has one or more correct options; tick those you consider correct. ' +
+      'Every option counts the same: an option you judge correctly (a correct option ticked, or a wrong ' +
+      'option left unticked) gives 1/n of the problem\'s points, and an option you judge wrongly gives ' +
+      'minus 1/n, where n is the number of options. So ticking a wrong option, or leaving a correct one ' +
+      'unticked, costs points.',
+    scoringPlain: 'Each problem has one or more correct options; tick those you consider correct. ' +
+      'Ticking a correct option gives a share of the problem\'s points, and the correct options together ' +
+      'give full points. Ticking a wrong option gives negative points: the wrong options together deduct ' +
+      'the problem\'s full points. An option left unticked gives 0.',
+    scoringOther: 'Each problem is graded by the scoring rules in the package.',
+    floor: 'A problem never scores below 0, and a problem with nothing ticked scores 0.',
+    noFloor: 'A problem can score below 0, but a problem with nothing ticked scores 0.',
   },
   da: {
     info: (problems, points) => `${problems} multiple choice-opgaver, ${points} point.`,
@@ -77,6 +94,23 @@ const TEXTS = {
     confirmUnanswered: (count, total) => `${count} af ${total} opgaver er ikke besvaret. Vil du aflevere alligevel?`,
     confirmSubmit: 'Vil du aflevere dine svar til bedømmelse?',
     confirmRestart: 'Vil du slette dine svar og tage testen igen?',
+    startQuiz: 'Start quizzen',
+    continueQuiz: 'Fortsæt quizzen',
+    seeResults: 'Se resultatet',
+    back: '← Tilbage til forsiden',
+    scoringTitle: 'Pointgivning',
+    scoringYesNo: 'Hver opgave har en eller flere korrekte svarmuligheder; sæt kryds ved dem, du mener er ' +
+      'korrekte. Alle svarmuligheder tæller lige meget: en svarmulighed, du bedømmer rigtigt (kryds ved en ' +
+      'korrekt eller intet kryds ved en forkert), giver 1/n af opgavens point, og en svarmulighed, du ' +
+      'bedømmer forkert, giver minus 1/n, hvor n er antallet af svarmuligheder. Et kryds ved en forkert ' +
+      'svarmulighed, eller intet kryds ved en korrekt, koster altså point.',
+    scoringPlain: 'Hver opgave har en eller flere korrekte svarmuligheder; sæt kryds ved dem, du mener er ' +
+      'korrekte. Et kryds ved en korrekt svarmulighed giver en andel af opgavens point, og de korrekte ' +
+      'svarmuligheder giver tilsammen fuldt point. Et kryds ved en forkert svarmulighed giver minuspoint: ' +
+      'de forkerte svarmuligheder trækker tilsammen opgavens fulde point fra. En svarmulighed uden kryds giver 0.',
+    scoringOther: 'Hver opgave bedømmes efter pakkens egne regler.',
+    floor: 'En opgave giver aldrig under 0 point, og en opgave uden kryds giver 0 point.',
+    noFloor: 'En opgave kan give under 0 point, men en opgave uden kryds giver 0 point.',
   },
 };
 
@@ -348,17 +382,63 @@ function start(loaded) {
   if (state.current >= test.items.length) state.current = 0;
   const language = languageOf(test.items);
   T = TEXTS[language];
-  $('test').lang = language;
-  $('test-title').textContent = test.title;
-  $('test-info').textContent = T.info(test.items.length, format(totalMax())) +
-    (test.skipped ? T.skipped(test.skipped) : '');
+  $('intro').lang = language;
+  $('quiz').lang = language;
+  const info = T.info(test.items.length, format(totalMax())) + (test.skipped ? T.skipped(test.skipped) : '');
+  $('test-title').textContent = $('intro-title').textContent = test.title;
+  $('test-info').textContent = $('intro-info').textContent = info;
+  $('scoring-title').textContent = T.scoringTitle;
+  $('scoring').textContent = scoringText();
   $('previous').textContent = T.previous;
   $('next').textContent = T.next;
   $('submit').textContent = T.submit;
   $('restart').textContent = T.restart;
-  $('test').hidden = false;
+  $('back').textContent = T.back;
+  updateStartButton();
+  $('intro').hidden = false;
+  if (history.state && history.state.view === 'quiz') {
+    // Reloaded while taking the test: stay there.
+    render();
+    showView('quiz');
+    return;
+  }
+  showView('landing');
+  $('intro').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// The scoring rules of the test, in words: those of latex2quiz's yes/no or
+// plain items, or else a pointer to the package's own rules.
+function scoringText() {
+  const kinds = new Set(test.items.map(item => !item.mapping ? 'other' : QuizCore.itemOptions(item).yesNo ? 'yesNo' : 'plain'));
+  const kind = kinds.size === 1 ? [...kinds][0] : 'other';
+  const text = { yesNo: T.scoringYesNo, plain: T.scoringPlain, other: T.scoringOther }[kind];
+  const floored = test.items.every(item => item.mapping && item.mapping.lowerBound !== null && item.mapping.lowerBound >= 0);
+  return `${text} ${floored ? T.floor : kind === 'other' ? '' : T.noFloor}`.trim();
+}
+
+function updateStartButton() {
+  const started = test.items.some(answered);
+  $('start-quiz').textContent = state.submitted ? T.seeResults : started ? T.continueQuiz : T.startQuiz;
+}
+
+function showView(view) {
+  $('landing').hidden = view !== 'landing';
+  $('quiz').hidden = view !== 'quiz';
+  if (view === 'landing' && test) updateStartButton();
+  window.scrollTo(0, 0);
+}
+
+function startQuiz() {
+  if (!state.submitted && !test.items.some(answered)) state.current = 0;
   render();
-  $('test').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showView('quiz');
+  history.pushState({ view: 'quiz' }, '', location.href);
+}
+
+function backToStart(event) {
+  event.preventDefault();
+  if (history.state && history.state.view === 'quiz') history.back();
+  else showView('landing');
 }
 
 function totalMax() {
@@ -574,6 +654,11 @@ function init() {
   $('next').addEventListener('click', () => go(state.current + 1));
   $('submit').addEventListener('click', submit);
   $('restart').addEventListener('click', restart);
+  $('start-quiz').addEventListener('click', startQuiz);
+  $('back').addEventListener('click', backToStart);
+  window.addEventListener('popstate', event => {
+    showView(test && event.state && event.state.view === 'quiz' ? 'quiz' : 'landing');
+  });
   const match = /^#example=(.+)$/.exec(location.hash);
   if (match) {
     const path = decodeURIComponent(match[1]);
