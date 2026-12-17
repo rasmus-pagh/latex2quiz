@@ -15,7 +15,10 @@ problem sets in `ad-exams/` and `dma-exams/` are examples of the format.
 
 **Try it in the browser:** <https://rasmus-pagh.github.io/latex2quiz/> shows
 and exports a problem set with nothing to install; the files never leave your
-computer. It is a prototype and less robust than the command line.
+computer. It is a prototype and less robust than the command line. A
+[test page](https://rasmus-pagh.github.io/latex2quiz/web/quiz.html) lets you
+take the multiple-choice problems of an example exam or a QTI package and
+have them graded.
 
 ## Quick start
 

@@ -1398,5 +1398,117 @@ class BrowserBridgeTests(unittest.TestCase):
             sorted(path.stem for path in (self.ROOT / "latex2quiz_lib").glob("*.py")),
         )
 
+
+class QuizPageTests(unittest.TestCase):
+    """The test page (web/quiz.html): its example list and its grading."""
+
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_example_list_matches_the_committed_packages(self):
+        script = (self.ROOT / "web" / "quiz.js").read_text(encoding="utf-8")
+        listed = re.search(r"const EXAMPLES = \[(.*?)\];", script, re.S).group(1)
+        packages = sorted(
+            path.relative_to(self.ROOT).as_posix()
+            for folder in ("ad-exams", "dma-exams")
+            for path in (self.ROOT / folder).glob("*/*-qti.zip")
+        )
+        self.assertEqual(packages, re.findall(r"'([^']+)'", listed))
+
+    def test_grading_follows_the_scoring_rule_in_every_exam(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        ns = {"q": latex2quiz.QTI_NS}
+        cases = []
+        expected = []
+        paths = sorted(self.ROOT.glob("*-exams/*/*-problems-*.tex"))
+        self.assertGreater(len(paths), 20)
+        for path in paths:
+            questions, _ = latex2quiz.parse_questions(path.read_text(encoding="utf-8"))
+            for question in questions:
+                points = latex2quiz_lib.qti._effective_points(question.points, 4.0)
+                correct = [answer.correct for answer in question.answers]
+                n = len(correct)
+                patterns = [[False] * n, [True] * n, correct, [not c for c in correct]]
+                patterns += [[i == j for i in range(n)] for j in range(n)]
+                patterns += [[(i * 7 + j) % 3 == 0 for i in range(n)] for j in range(3)]
+                for yes_no in (False, True):
+                    qid = f"q{question.number:03d}"
+                    rendered = {f"{qid}-stem": latex2quiz.RenderedImage(Path("x.png"), "stem", 1, 1)}
+                    for index, (latex, _) in enumerate(
+                        latex2quiz.mc_choices(question, "da", yes_no), start=1
+                    ):
+                        rendered[f"{qid}-answer-{index:03d}"] = latex2quiz.RenderedImage(
+                            Path("x.png"), latex, 1, 1
+                        )
+                    root = latex2quiz.build_item_xml(
+                        question, rendered, 4.0, "da", False, False, yes_no
+                    ).getroot()
+                    mapping = root.find("q:responseDeclaration/q:mapping", ns)
+                    item = {
+                        "choices": [
+                            {"id": choice.get("identifier"), "text": choice.find(".//q:img", ns).get("alt")}
+                            for choice in root.iter(f"{{{latex2quiz.QTI_NS}}}simpleChoice")
+                        ],
+                        "correct": [
+                            value.text
+                            for value in root.findall("q:responseDeclaration/q:correctResponse/q:value", ns)
+                        ],
+                        "mapping": {
+                            "defaultValue": float(mapping.get("defaultValue")),
+                            "lowerBound": float(mapping.get("lowerBound")),
+                            "upperBound": float(mapping.get("upperBound")),
+                            "entries": {
+                                entry.get("mapKey"): float(entry.get("mappedValue"))
+                                for entry in mapping.findall("q:mapEntry", ns)
+                            },
+                        },
+                        "maxScore": points,
+                    }
+                    cases.append({"item": item, "patterns": patterns})
+                    scores = []
+                    for checked in patterns:
+                        if not any(checked):
+                            scores.append(0.0)
+                            continue
+                        if yes_no:
+                            right = sum(c == k for c, k in zip(correct, checked))
+                            raw = points * (right - (n - right)) / n
+                        else:
+                            chosen_correct = sum(c and k for c, k in zip(correct, checked))
+                            chosen_wrong = sum(k and not c for c, k in zip(correct, checked))
+                            wrong = n - sum(correct)
+                            raw = points * (
+                                chosen_correct / sum(correct) - (chosen_wrong / wrong if wrong else 0)
+                            )
+                        scores.append(min(points, max(0.0, raw)))
+                    expected.append(
+                        {"yesNo": yes_no, "correct": correct, "scores": scores}
+                    )
+        script = (
+            "const core = require(process.argv[1]);"
+            "let input = '';"
+            "process.stdin.on('data', d => input += d);"
+            "process.stdin.on('end', () => {"
+            "  const out = JSON.parse(input).map(({ item, patterns }) => ({"
+            "    yesNo: core.itemOptions(item).yesNo,"
+            "    correct: core.correctOptions(item),"
+            "    scores: patterns.map(checked => core.scoreItem(item, checked)),"
+            "  }));"
+            "  process.stdout.write(JSON.stringify(out));"
+            "});"
+        )
+        result = subprocess.run(
+            [node, "-e", script, str(self.ROOT / "web" / "quiz-core.js")],
+            input=json.dumps(cases), capture_output=True, text=True, check=True,
+        )
+        actual = json.loads(result.stdout)
+        self.assertEqual(len(expected), len(actual))
+        for want, got in zip(expected, actual):
+            self.assertEqual(want["yesNo"], got["yesNo"])
+            self.assertEqual(want["correct"], got["correct"])
+            for want_score, got_score in zip(want["scores"], got["scores"]):
+                self.assertAlmostEqual(want_score, got_score, places=5)
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,521 @@
+// SPDX-License-Identifier: MIT. Copyright (c) 2026 Rasmus Pagh.
+// The test page: take the multiple-choice problems of a QTI package (an
+// example from the repository or an uploaded file) and have them graded.
+// Everything runs in the browser; answers are kept only in this browser.
+'use strict';
+
+// The example packages in the repository, relative to the repository root.
+// A test keeps this list equal to the committed *-qti.zip files.
+const EXAMPLES = [
+  'ad-exams/danish/ad-problems-2023-april-qti.zip',
+  'ad-exams/danish/ad-problems-2023-trial-qti.zip',
+  'ad-exams/danish/ad-problems-2024-april-qti.zip',
+  'ad-exams/danish/ad-problems-2024-june-qti.zip',
+  'ad-exams/danish/ad-problems-2025-june-qti.zip',
+  'ad-exams/danish/ad-problems-2025-march-qti.zip',
+  'ad-exams/danish/ad-problems-2026-april-qti.zip',
+  'ad-exams/danish/ad-problems-2026-june-qti.zip',
+  'ad-exams/english/ad-problems-2023-april-qti.zip',
+  'ad-exams/english/ad-problems-2023-trial-qti.zip',
+  'ad-exams/english/ad-problems-2024-april-qti.zip',
+  'ad-exams/english/ad-problems-2024-june-qti.zip',
+  'ad-exams/english/ad-problems-2025-june-qti.zip',
+  'ad-exams/english/ad-problems-2025-march-qti.zip',
+  'ad-exams/english/ad-problems-2026-april-qti.zip',
+  'ad-exams/english/ad-problems-2026-june-qti.zip',
+  'dma-exams/danish/dma-problems-2026-april-qti.zip',
+  'dma-exams/danish/dma-problems-2026-january-qti.zip',
+  'dma-exams/danish/dma-problems-2026-trial-qti.zip',
+  'dma-exams/english/dma-problems-2026-april-qti.zip',
+  'dma-exams/english/dma-problems-2026-january-qti.zip',
+  'dma-exams/english/dma-problems-2026-trial-qti.zip',
+];
+
+const COURSES = { ad: 'Algorithms and Data Structures (AD)', dma: 'Discrete Mathematics and Algorithms (DMA)' };
+const STORAGE_PREFIX = 'latex2quiz-test:';
+
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- examples
+
+function exampleLabel(path) {
+  const match = /^(\w+)-exams\/(\w+)\/\w+-problems-(\d{4})-(\w+)-qti\.zip$/.exec(path);
+  if (!match) return path;
+  const [, , language, year, session] = match;
+  const name = session === 'trial' ? 'trial exam' : session[0].toUpperCase() + session.slice(1);
+  return `${year} ${name} (${language === 'danish' ? 'Danish' : 'English'})`;
+}
+
+function fillExamples() {
+  const select = $('example');
+  const groups = {};
+  for (const path of EXAMPLES) {
+    const course = path.split('-')[0];
+    if (!groups[course]) {
+      groups[course] = document.createElement('optgroup');
+      groups[course].label = COURSES[course] || course.toUpperCase();
+      select.append(groups[course]);
+    }
+    groups[course].append(new Option(exampleLabel(path), path));
+  }
+}
+
+// ----------------------------------------------------------- QTI packages
+
+const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', svg: 'image/svg+xml', webp: 'image/webp' };
+
+// The path of `relative` as seen from the file `base`, both inside the zip.
+function resolvePath(base, relative) {
+  try {
+    return decodeURIComponent(new URL(relative, 'https://zip.invalid/' + base).pathname.slice(1));
+  } catch (error) {
+    return relative;
+  }
+}
+
+function elements(node, name) {
+  return Array.from(node.getElementsByTagNameNS('*', name));
+}
+
+function number(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function parseXml(text, name) {
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error(`${name} is not well-formed XML.`);
+  return doc;
+}
+
+// The item files in the order of the manifest, or else in name order.
+function itemPaths(files, decode) {
+  const manifestName = Object.keys(files).find(name => /(^|\/)imsmanifest\.xml$/i.test(name));
+  if (manifestName) {
+    const manifest = parseXml(decode(files[manifestName]), manifestName);
+    const paths = elements(manifest, 'resource')
+      .filter(resource => /imsqti_item/i.test(resource.getAttribute('type') || ''))
+      .map(resource => resolvePath(manifestName, resource.getAttribute('href') || ''))
+      .filter(path => path in files);
+    if (paths.length) return { paths, title: manifestTitle(manifest), id: manifest.documentElement.getAttribute('identifier') };
+  }
+  const paths = Object.keys(files).filter(name => name.endsWith('.xml') && /assessmentItem/.test(decode(files[name]))).sort();
+  return { paths, title: null, id: null };
+}
+
+function manifestTitle(manifest) {
+  const title = elements(manifest, 'title')[0];
+  return title ? title.textContent.trim() : null;
+}
+
+// Converts QTI's XHTML content to HTML, keeping only plain markup. Images
+// get the package's files as object URLs. Interactions and feedback inside
+// the content are left out; `onInteraction` places the choices.
+const KEEP = new Set(['div', 'p', 'span', 'br', 'strong', 'em', 'b', 'i', 'u', 'sub', 'sup', 'ul', 'ol', 'li',
+  'table', 'thead', 'tbody', 'tr', 'td', 'th', 'pre', 'code', 'blockquote', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr']);
+const DROP = new Set(['feedbackBlock', 'feedbackInline', 'rubricBlock', 'modalFeedback', 'script', 'style']);
+
+function convertContent(node, context, onInteraction) {
+  const fragment = document.createDocumentFragment();
+  for (const child of node.childNodes) {
+    if (child.nodeType === Node.TEXT_NODE) {
+      fragment.append(child.textContent);
+      continue;
+    }
+    if (child.nodeType !== Node.ELEMENT_NODE) continue;
+    const name = child.localName;
+    if (DROP.has(name)) continue;
+    if (/Interaction$/.test(name)) {
+      if (onInteraction) fragment.append(onInteraction(child));
+      continue;
+    }
+    if (name === 'img') {
+      const img = document.createElement('img');
+      img.src = context.url(resolvePath(context.base, child.getAttribute('src') || ''));
+      img.alt = child.getAttribute('alt') || '';
+      const width = number(child.getAttribute('width'));
+      if (width) img.width = width;
+      fragment.append(img);
+      continue;
+    }
+    const element = document.createElement(KEEP.has(name) ? name : 'span');
+    element.append(convertContent(child, context, onInteraction));
+    fragment.append(element);
+  }
+  return fragment;
+}
+
+function parseItem(xml, path, context) {
+  const doc = parseXml(xml, path);
+  const root = doc.documentElement;
+  const interaction = elements(doc, 'choiceInteraction')[0];
+  if (root.localName !== 'assessmentItem' || !interaction) return null;
+  const responseId = interaction.getAttribute('responseIdentifier');
+  const declaration = elements(doc, 'responseDeclaration')
+    .find(element => element.getAttribute('identifier') === responseId);
+  const mappingElement = declaration && elements(declaration, 'mapping')[0];
+  let mapping = null;
+  if (mappingElement) {
+    mapping = {
+      defaultValue: number(mappingElement.getAttribute('defaultValue')) || 0,
+      lowerBound: number(mappingElement.getAttribute('lowerBound')),
+      upperBound: number(mappingElement.getAttribute('upperBound')),
+      entries: {},
+    };
+    for (const entry of elements(mappingElement, 'mapEntry')) {
+      mapping.entries[entry.getAttribute('mapKey')] = number(entry.getAttribute('mappedValue')) || 0;
+    }
+  }
+  const correctElement = declaration && elements(declaration, 'correctResponse')[0];
+  const correct = correctElement ? elements(correctElement, 'value').map(value => value.textContent.trim()) : [];
+  const score = elements(doc, 'outcomeDeclaration').find(element => element.getAttribute('identifier') === 'SCORE');
+  const normalMaximum = score ? number(score.getAttribute('normalMaximum')) : null;
+  const itemContext = { ...context, base: path };
+  const choiceElements = elements(interaction, 'simpleChoice');
+  const choices = choiceElements.map(choice => ({
+    id: choice.getAttribute('identifier'),
+    text: (elements(choice, 'img').map(img => img.getAttribute('alt') || '').join(' ') || choice.textContent).trim(),
+    element: choice,
+  }));
+  const item = {
+    id: root.getAttribute('identifier') || path,
+    title: root.getAttribute('title') || path,
+    choices,
+    mapping,
+    correct,
+    maxScore: QuizCore.maxScore(mapping, normalMaximum),
+  };
+  // Rendering is deferred: the body and the feedback are converted when shown.
+  item.body = () => {
+    let choiceSlot = null;
+    const fragment = convertContent(elements(doc, 'itemBody')[0] || root, itemContext, () => {
+      choiceSlot = document.createElement('div');
+      choiceSlot.className = 'choice-slot';
+      return choiceSlot;
+    });
+    return { fragment, choiceSlot };
+  };
+  item.choiceContent = index => convertContent(choiceElements[index], itemContext);
+  item.feedback = () => {
+    const fragment = document.createDocumentFragment();
+    for (const feedback of elements(doc, 'modalFeedback')) fragment.append(convertContent(feedback, itemContext));
+    return fragment;
+  };
+  return item;
+}
+
+function loadPackage(buffer, name) {
+  let files;
+  try {
+    files = fflate.unzipSync(new Uint8Array(buffer));
+  } catch (error) {
+    throw new Error(`${name} is not a ZIP file.`);
+  }
+  const decoder = new TextDecoder('utf-8');
+  const decode = bytes => decoder.decode(bytes);
+  const urls = {};
+  const context = {
+    url(path) {
+      if (!(path in files)) return '';
+      if (!urls[path]) {
+        const extension = path.split('.').pop().toLowerCase();
+        urls[path] = URL.createObjectURL(new Blob([files[path]], { type: MIME[extension] || 'application/octet-stream' }));
+      }
+      return urls[path];
+    },
+  };
+  const { paths, title, id } = itemPaths(files, decode);
+  const items = [];
+  let skipped = 0;
+  for (const path of paths) {
+    const item = parseItem(decode(files[path]), path, context);
+    if (item) items.push(item);
+    else skipped += 1;
+  }
+  if (!items.length) throw new Error(`${name} contains no multiple-choice items.`);
+  return {
+    name,
+    title: title || name.replace(/(-qti)?\.zip$/i, ''),
+    key: STORAGE_PREFIX + (id || name) + ':' + items.map(item => item.id).join(','),
+    items,
+    skipped,
+    release() { Object.values(urls).forEach(url => URL.revokeObjectURL(url)); },
+  };
+}
+
+// ------------------------------------------------------------------ state
+
+let test = null;
+let state = null; // { answers: { itemId: [bool] }, current, submitted }
+
+function freshState() {
+  return { answers: {}, current: 0, submitted: false };
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(test.key) || 'null');
+    if (saved && typeof saved === 'object' && saved.answers) return { ...freshState(), ...saved };
+  } catch (error) { /* storage unavailable or corrupt */ }
+  return freshState();
+}
+
+function saveState() {
+  try { localStorage.setItem(test.key, JSON.stringify(state)); } catch (error) { /* not essential */ }
+}
+
+function checkedFor(item) {
+  const count = QuizCore.itemOptions(item).options.length;
+  const saved = state.answers[item.id] || [];
+  return Array.from({ length: count }, (_, index) => Boolean(saved[index]));
+}
+
+function answered(item) {
+  return checkedFor(item).some(Boolean);
+}
+
+function setStatus(text, kind = '') {
+  const status = $('load-status');
+  status.textContent = text;
+  status.className = 'hint ' + kind;
+}
+
+function format(value) {
+  return Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/0$/, '');
+}
+
+// ------------------------------------------------------------- rendering
+
+function start(loaded) {
+  if (test) test.release();
+  test = loaded;
+  state = loadState();
+  if (state.current >= test.items.length) state.current = 0;
+  $('test-title').textContent = test.title;
+  const skipped = test.skipped ? ` Written problems are left out (${test.skipped}).` : '';
+  $('test-info').textContent = `${test.items.length} multiple-choice problems, ${format(totalMax())} points.${skipped}`;
+  $('test').hidden = false;
+  render();
+  $('test').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function totalMax() {
+  return test.items.reduce((sum, item) => sum + item.maxScore, 0);
+}
+
+function render() {
+  renderNav();
+  renderResults();
+  renderProblem();
+  $('submit').hidden = state.submitted;
+  $('restart').hidden = !state.submitted;
+  $('test').classList.toggle('graded', state.submitted);
+}
+
+function renderNav() {
+  const nav = $('nav');
+  nav.replaceChildren();
+  test.items.forEach((item, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = index + 1;
+    button.className = 'nav-item';
+    button.title = item.title;
+    if (index === state.current) button.setAttribute('aria-current', 'step');
+    if (state.submitted) {
+      const score = QuizCore.scoreItem(item, checkedFor(item));
+      button.classList.add(score >= item.maxScore ? 'full' : score > 0 ? 'partial' : 'zero');
+    } else if (answered(item)) {
+      button.classList.add('answered');
+    }
+    button.addEventListener('click', () => go(index));
+    nav.append(button);
+  });
+}
+
+function renderResults() {
+  const results = $('results');
+  results.hidden = !state.submitted;
+  if (!state.submitted) return;
+  const scores = test.items.map(item => QuizCore.scoreItem(item, checkedFor(item)));
+  const total = scores.reduce((a, b) => a + b, 0);
+  const max = totalMax();
+  $('total').textContent = `${format(total)} of ${format(max)} points (${max ? Math.round(100 * total / max) : 0} %)`;
+  const body = $('score-rows');
+  body.replaceChildren();
+  test.items.forEach((item, index) => {
+    const row = document.createElement('tr');
+    const link = document.createElement('a');
+    link.href = '#';
+    link.textContent = `${index + 1}. ${item.title}`;
+    link.addEventListener('click', event => { event.preventDefault(); go(index); });
+    const name = document.createElement('td');
+    name.append(link);
+    const score = document.createElement('td');
+    score.className = 'num';
+    score.textContent = `${format(scores[index])} / ${format(item.maxScore)}`;
+    row.append(name, score);
+    body.append(row);
+  });
+}
+
+function renderProblem() {
+  const item = test.items[state.current];
+  const { yesNo, options } = QuizCore.itemOptions(item);
+  const checked = checkedFor(item);
+  const correct = QuizCore.correctOptions(item);
+  $('position').textContent = `Problem ${state.current + 1} of ${test.items.length}`;
+  $('previous').disabled = state.current === 0;
+  $('next').disabled = state.current === test.items.length - 1;
+
+  const sheet = $('problem');
+  sheet.replaceChildren();
+  const { fragment, choiceSlot } = item.body();
+  sheet.append(fragment);
+  const list = document.createElement('ul');
+  list.className = yesNo ? 'options numbered' : 'options';
+  options.forEach((option, index) => {
+    const row = document.createElement('li');
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = checked[index];
+    box.disabled = state.submitted;
+    box.addEventListener('change', () => {
+      const current = checkedFor(item);
+      current[index] = box.checked;
+      state.answers[item.id] = current;
+      saveState();
+      renderNav();
+    });
+    label.append(box);
+    if (yesNo) {
+      const text = document.createElement('span');
+      text.textContent = option.number;
+      label.append(text);
+      label.title = `Option ${option.number}`;
+    } else {
+      const content = document.createElement('div');
+      content.className = 'option-content';
+      content.append(item.choiceContent(index));
+      label.append(content);
+    }
+    if (state.submitted) {
+      if (correct[index]) row.classList.add('correct');
+      else if (checked[index]) row.classList.add('wrong');
+      const mark = document.createElement('span');
+      mark.className = 'mark';
+      mark.textContent = correct[index] ? '✓' : '';
+      mark.setAttribute('aria-label', correct[index] ? 'correct option' : '');
+      label.append(mark);
+    }
+    row.append(label);
+    list.append(row);
+  });
+  const container = document.createElement('div');
+  if (yesNo) {
+    const hint = document.createElement('p');
+    hint.className = 'options-hint';
+    hint.textContent = 'Tick the options you consider correct, numbered as in the problem. ' +
+      'An option you leave unticked counts as answered "no".';
+    container.append(hint);
+  }
+  container.append(list);
+  (choiceSlot || sheet).append(container);
+
+  if (state.submitted) {
+    const result = document.createElement('div');
+    result.className = 'item-result';
+    const score = QuizCore.scoreItem(item, checked);
+    result.textContent = `Score: ${format(score)} of ${format(item.maxScore)} points` +
+      (answered(item) ? '' : ' (not answered)');
+    sheet.append(result);
+    const feedback = item.feedback();
+    if (feedback.childNodes.length) {
+      const box = document.createElement('div');
+      box.className = 'feedback';
+      box.append(feedback);
+      sheet.append(box);
+    }
+  }
+}
+
+function go(index) {
+  state.current = Math.max(0, Math.min(test.items.length - 1, index));
+  saveState();
+  render();
+  $('position').scrollIntoView({ block: 'nearest' });
+}
+
+// ---------------------------------------------------------------- actions
+
+async function openExample() {
+  const path = $('example').value;
+  setStatus('Loading…');
+  $('start-example').disabled = true;
+  try {
+    const response = await fetch('../' + path);
+    if (!response.ok) throw new Error(`Could not load ${path} (HTTP ${response.status}).`);
+    start(loadPackage(await response.arrayBuffer(), path.split('/').pop()));
+    setStatus('');
+    history.replaceState(null, '', '#example=' + encodeURIComponent(path));
+  } catch (error) {
+    setStatus(error.message, 'error');
+  } finally {
+    $('start-example').disabled = false;
+  }
+}
+
+async function openFile() {
+  const file = $('upload').files[0];
+  if (!file) return;
+  setStatus('Loading…');
+  try {
+    start(loadPackage(await file.arrayBuffer(), file.name));
+    setStatus('');
+    history.replaceState(null, '', location.pathname);
+  } catch (error) {
+    setStatus(error.message, 'error');
+  }
+}
+
+function submit() {
+  const unanswered = test.items.filter(item => !answered(item)).length;
+  const question = unanswered
+    ? `${unanswered} of ${test.items.length} problems are not answered. Submit anyway?`
+    : 'Submit your answers for grading?';
+  if (!confirm(question)) return;
+  state.submitted = true;
+  state.current = 0;
+  saveState();
+  render();
+  $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function restart() {
+  if (!confirm('Clear your answers and take the test again?')) return;
+  state = freshState();
+  saveState();
+  render();
+}
+
+function init() {
+  fillExamples();
+  $('start-example').addEventListener('click', openExample);
+  $('upload').addEventListener('change', openFile);
+  $('previous').addEventListener('click', () => go(state.current - 1));
+  $('next').addEventListener('click', () => go(state.current + 1));
+  $('submit').addEventListener('click', submit);
+  $('restart').addEventListener('click', restart);
+  const match = /^#example=(.+)$/.exec(location.hash);
+  if (match) {
+    const path = decodeURIComponent(match[1]);
+    if (EXAMPLES.includes(path)) {
+      $('example').value = path;
+      openExample();
+    }
+  }
+}
+
+init();

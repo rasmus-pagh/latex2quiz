@@ -32,6 +32,33 @@ page; it can compile only the LaTeX packages it bundles (listed in
 `web/texlive-files.txt`), and a document that needs a package or font
 missing even from the full bundles fails with the TeX log.
 
+## Taking a test
+
+`web/quiz.html`
+([online](https://rasmus-pagh.github.io/latex2quiz/web/quiz.html)) lets
+you take the multiple-choice problems of an exam and have them graded. It
+offers the example exams in the repository (their committed `-qti.zip`
+packages) or a QTI 2.1 package you select, such as one exported by the
+converter or `latex2quiz.py`. Written problems are left out. It needs no
+Python or TeX, so a test opens in a second or so; a link of the form
+`quiz.html#example=ad-exams/danish/ad-problems-2025-june-qti.zip` opens
+an example directly.
+
+Each problem shows a checkbox per option. For a package in the default
+yes/no form, the options are listed, numbered, in the problem text and the
+checkboxes are numbered: a ticked option counts as "yes" and an unticked
+one as "no". A problem with nothing ticked counts as not answered and
+scores 0. Grading uses the package's own score mapping and bounds (QTI's
+`mapResponse`), so the scores are those Canvas gives for the same choices.
+After submitting, the page shows the score per problem and in total, the
+correct options and the explanations. Answers are kept in the browser's
+local storage, so a reload does not lose them; nothing is sent anywhere.
+
+The page loads [fflate](https://github.com/101arrowz/fflate) from a CDN
+to unpack the ZIP file. Its grading code (`web/quiz-core.js`) has no
+browser dependencies, and a test runs it in Node on every problem set, in
+both QTI forms.
+
 ## How it works
 
 The Python code runs unchanged in [Pyodide](https://pyodide.org); LaTeX is
@@ -80,7 +107,8 @@ When an exam starts using a new LaTeX package or font, run
 local TeX and records the files read) and then `web/setup.py` again, so the
 small bundle keeps covering all exams.
 
-To host the page elsewhere, serve these files from the repository:
+To host the test page, serve `web/quiz.html`, `web/quiz.js`,
+`web/quiz-core.js` and the example packages. To host the converter elsewhere, serve these files from the repository:
 `web/index.html`, `web/app.js`, `web/latex2quiz_web.py`,
 `latex2quiz_lib/*.py`, `web/vendor/texmf-extra.json`, and from
 `web/vendor/busytex/` the files `busytex.js`, `busytex.wasm`,

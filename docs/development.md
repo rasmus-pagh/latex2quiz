@@ -43,6 +43,10 @@ checks:
 - **The web version** produces the same output as the command line: the QTI
   XML and the image sizes are identical, and the images differ only in
   anti-aliasing.
+- **The test page** grades every problem of every problem set, in the
+  yes/no and the plain QTI form, as the scoring rule says (run in Node; the
+  test is skipped without it), and lists exactly the committed example
+  packages.
 
 Generated files have also been imported and tested by hand in Canvas (QTI)
 and in WISEflow (Learnosity JSON).
